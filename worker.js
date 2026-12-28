@@ -5,7 +5,7 @@ function cors(origin) {
   return {
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin"
   };
 }
@@ -24,7 +24,13 @@ export default {
     if (origin && origin !== ALLOWED_ORIGIN) {
       return Response.json({ error: "Origin not allowed" }, { status: 403, headers });
     }
+    const configuredKey = env.JARVIS_ACCESS_KEY;
+    if (!configuredKey || request.headers.get("Authorization") !== "Bearer " + configuredKey) {
+      return Response.json({ error: "Unauthorized. Check the private access key." }, { status: 401, headers });
+    }
     try {
+      const contentLength = Number(request.headers.get("Content-Length") || 0);
+      if (contentLength > 50000) return Response.json({ error: "Request too large." }, { status: 413, headers });
       const body = await request.json();
       if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 14) {
         return Response.json({ error: "Send between 1 and 14 chat messages." }, { status: 400, headers });
