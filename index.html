@@ -1,177 +1,89 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020916">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JARVIS">
-<title>J.A.R.V.I.S. Browser</title>
+<title>J.A.R.V.I.S. — Personal Interface</title>
 <style>
-*{box-sizing:border-box}
-:root{--cyan:#00d9ff;--blue:#0879b5;--bg:#020916}
-body{margin:0;background:var(--bg);color:#d8f8ff;font-family:Arial,sans-serif;min-height:100dvh;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
-button{background:#071c30;border:1px solid #17638a;padding:10px 13px;cursor:pointer}
-button:active{background:#105071}
-header{padding:14px 18px;display:flex;align-items:center;gap:15px;border-bottom:1px solid #17638a;background:#030d1b}
-.brand{font-size:21px;letter-spacing:4px;color:#b9f5ff;text-shadow:0 0 12px var(--cyan);font-weight:bold}
-.header-right{margin-left:auto;text-align:right;color:#64cbe8;font-size:12px}
-.tabs{display:flex;gap:5px;padding:8px 12px;border-bottom:1px solid #155777}
-.tab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tab.active{border-color:var(--cyan);color:white;box-shadow:inset 0 -2px var(--cyan)}
-.toolbar{display:flex;gap:5px;padding:9px 12px}
-.toolbar input,.search input{background:#061629;border:1px solid #17658c;padding:12px;min-width:0;width:100%;outline:none}
-.toolbar button{padding:9px}
-.layout{display:grid;grid-template-columns:135px minmax(0,1fr) 145px;gap:12px;padding:15px;min-height:490px}
-.side,.right{border:1px solid #14618a;background:#041525;padding:12px;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%)}
-.side button,.right button{display:block;width:100%;margin:9px 0;text-align:left;font-size:12px}
-.side button.selected{border-color:var(--cyan);color:var(--cyan)}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-width:0}
-.reactor{width:min( min(39vw,230px),230px);aspect-ratio:1;border:2px solid #12c8f4;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 14px #00bfff, inset 0 0 22px #0877a8}
-.reactor:before,.reactor:after{content:"";position:absolute;border:1px solid #168bb8;border-radius:50%;inset:9%;box-shadow:0 0 12px #007ba8}
-.reactor:after{inset:20%;border-color:#3de5ff}
-.core{width:48%;height:48%;border-radius:50%;border:1px solid #51eaff;display:grid;place-items:center;background:radial-gradient(circle,#12577b,#031323 70%);box-shadow:0 0 28px #00cfff}
-.core span{font-size:25px;letter-spacing:3px;text-shadow:0 0 12px var(--cyan)}
-.search{width:100%;max-width:570px;display:flex;gap:7px}
-.search input{border-radius:3px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:570px}
-.action{padding:19px 8px;text-align:center;border:1px solid #1686b4;background:linear-gradient(145deg,#0a3653,#041426);box-shadow:inset 0 0 15px #064469}
-.action strong{display:block;font-size:22px;color:#66e8ff;margin-bottom:6px}
-.action small{color:#a1d9e9}
-.status{border-top:1px solid #17638a;padding:12px 15px;display:flex;justify-content:space-between;color:#64cbe8;font-size:11px}
-.controls{display:flex;justify-content:center;gap:8px;padding:8px;align-items:center}
-#message{text-align:center;color:#55dafa;font-size:12px;min-height:18px}
-@media(max-width:650px){
- header{padding:10px}
- .brand{font-size:17px}
- .layout{grid-template-columns:1fr;gap:10px;padding:10px;min-height:auto}
- .side{display:flex;overflow-x:auto;gap:5px;padding:5px;clip-path:none}
- .side button{width:auto;white-space:nowrap;margin:0}
- .right{display:none}
- .center{min-height:calc(100dvh - 280px);padding:12px 3px}
- .reactor{width:min(44vw,190px)}
- .actions{max-width:450px}
- .status{font-size:9px}
-}
-@media(min-width:651px){
- .layout{min-height:calc(100dvh - 205px)}
-}
+:root{color-scheme:dark;--bg:#050a13;--panel:#0a1422;--line:#17384d;--cyan:#00d9ff;--ice:#b9f7ff;--muted:#7295a8;--glow:0 0 24px #00c8ff25}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 35%,#0a2031 0,#050a13 52%,#02050a 100%);color:#e4faff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit}button{color:inherit;cursor:pointer}.shell{max-width:1200px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+header{height:68px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #163449;background:#050b14d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.brand{font-size:18px;letter-spacing:.34em;font-weight:650;color:#d8faff;text-shadow:0 0 16px #00d9ff80}.brand b{color:var(--cyan);font-weight:500}.headright{margin-left:auto;text-align:right;font-size:10px;letter-spacing:.16em;color:#78bfd3}.headright strong{display:block;font-size:13px;color:#d9faff;letter-spacing:.08em;margin-top:4px}
+main{flex:1;display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:22px}
+nav{border:1px solid var(--line);background:#07111eaa;border-radius:12px;padding:12px;height:max-content;box-shadow:var(--glow)}
+.navlabel{font-size:9px;letter-spacing:.2em;color:#56879c;padding:10px 10px 8px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:transparent;padding:12px 10px;border-radius:8px;text-align:left;color:#a8c7d4;font-size:13px}
+nav button.active,nav button:hover{background:#0b2638;border-color:#14516b;color:#e7fbff}nav button.active .ico{color:var(--cyan)}.ico{width:18px;text-align:center;color:#6e9aad}
+.content{min-width:0;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:.26em;color:#67a6bc;margin:10px 0 0}
+.reactor-wrap{width:min(52vw,290px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:14px auto 10px}
+.ring{position:absolute;border:1px solid #1486a8;border-radius:50%;inset:2%;box-shadow:0 0 20px #00cfff20,inset 0 0 22px #00cfff13}
+.ring.r2{inset:11%;border-color:#1b6688;transform:rotate(28deg) scaleX(.83);border-style:dashed;animation:spin 36s linear infinite}
+.ring.r3{inset:21%;border-color:#35c9e7;box-shadow:0 0 28px #00d9ff28,inset 0 0 24px #00d9ff18}
+.ring.r4{inset:31%;border-color:#236b8d;transform:rotate(-24deg) scaleX(.78);border-style:dotted}
+.core{width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#1a6b88 0,#0b3048 42%,#061321 72%);border:1px solid #69eaff;box-shadow:0 0 18px #00d9ff75,inset 0 0 26px #00cfff45;z-index:1}
+.core span{font-size:clamp(24px,5vw,40px);letter-spacing:.12em;color:#d8fbff;text-shadow:0 0 18px #00d9ff}
+@keyframes spin{to{transform:rotate(388deg) scaleX(.83)}}
+.statusline{display:flex;align-items:center;gap:8px;color:#78b7c9;font-size:10px;letter-spacing:.2em;margin:0 0 18px}.dot{width:6px;height:6px;border-radius:50%;background:#55f2c2;box-shadow:0 0 10px #55f2c2}
+.chat{width:min(100%,700px);border:1px solid #17445c;background:linear-gradient(145deg,#091827ed,#06101c);border-radius:13px;padding:15px;box-shadow:var(--glow)}
+.chathead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.chathead strong{font-size:11px;letter-spacing:.18em;color:#a9ddec}.chathead span{font-size:10px;color:#638ca0}
+.messages{min-height:76px;max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.msg{font-size:13px;line-height:1.5;padding:10px 12px;border-radius:9px;max-width:92%;white-space:pre-wrap}.msg.jarvis{align-self:flex-start;background:#0c2637;border:1px solid #174c65;color:#c8eff8}.msg.user{align-self:flex-end;background:#10364b;border:1px solid #1b6885;color:#e7fbff}
+.composer{display:flex;gap:8px}.composer input{flex:1;min-width:0;background:#050d17;border:1px solid #1c4c64;border-radius:8px;padding:13px;color:#e8fbff;outline:none}.composer input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff18}
+.btn{border:1px solid #1b6684;background:linear-gradient(145deg,#10415b,#092337);border-radius:8px;padding:0 15px;color:#dffaff}.btn.primary{background:linear-gradient(145deg,#087ba0,#07506f);border-color:#20c7ec}.btn:disabled{opacity:.45}
+.quick{display:flex;gap:8px;flex-wrap:wrap;width:min(100%,700px);margin-top:12px}.quick button{font-size:11px;color:#8ebdcd;background:#071523;border:1px solid #173b50;border-radius:20px;padding:8px 12px}
+.disclaimer{width:min(100%,700px);margin:10px 0 18px;color:#55788a;font-size:10px;line-height:1.5;text-align:center}
+footer{border-top:1px solid #163449;padding:13px 20px;display:flex;justify-content:space-between;color:#58899d;font-size:9px;letter-spacing:.15em}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.open{display:flex}.sheet{width:min(100%,560px);background:#0a1725;border:1px solid #1a5069;border-radius:18px 18px 0 0;padding:22px;box-shadow:0 -15px 55px #0009}.sheet h2{font-size:15px;letter-spacing:.12em}.sheet p{font-size:12px;line-height:1.6;color:#91b4c3}.sheet .btn{padding:11px 14px;margin-top:8px}
+@media(max-width:680px){header{height:58px;padding:0 15px}.brand{font-size:15px}main{display:block;padding:10px 14px 18px}nav{display:flex;overflow:auto;gap:4px;padding:6px;margin-bottom:8px}nav .navlabel{display:none}nav button{width:auto;flex:0 0 auto;padding:9px 11px;font-size:11px;white-space:nowrap}nav button .ico{width:auto}.reactor-wrap{width:min(62vw,255px);margin-top:12px}.eyebrow{font-size:9px}.chat{padding:12px}.messages{min-height:64px}.composer .btn{padding:0 12px}.disclaimer{font-size:9px}footer{padding:11px 14px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
-<header>
-<div class="brand">J.A.R.V.I.S.</div>
-<div class="header-right">SYSTEM ONLINE<br><span id="clock">--:--</span></div>
-</header>
-
-<div class="tabs" id="tabs"></div>
-
-<div class="toolbar">
-<button onclick="history.back()">‹</button>
-<button onclick="history.forward()">›</button>
-<button onclick="location.reload()">↻</button>
-<input id="address" placeholder="Search or enter address">
-<button onclick="goAddress()">GO</button>
-<button onclick="bookmark()">☆</button>
-<button onclick="togglePanel()">☰</button>
-</div>
-
-<div class="layout">
-<nav class="side" id="navigation">
-<button class="selected" onclick="navigate('Home',this)">⌂ Home</button>
-<button onclick="navigate('Bookmarks',this)">☆ Bookmarks</button>
-<button onclick="navigate('History',this)">◷ History</button>
-<button onclick="navigate('Downloads',this)">↓ Downloads</button>
-<button onclick="navigate('Tabs',this)">▤ Tabs</button>
-<button onclick="navigate('Settings',this)">⚙ Settings</button>
+<body><div class="shell">
+<header><div class="brand">J.A.R.V.I.S.<b> / </b>CORE</div><div class="headright">SYSTEM STATUS<strong><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>INTERFACE ONLINE</strong></div></header>
+<main>
+<nav aria-label="Main navigation">
+<div class="navlabel">SYSTEM</div>
+<button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
+<button data-view="voice"><span class="ico">◉</span>Voice</button>
+<button data-view="settings"><span class="ico">⚙</span>Settings</button>
+<div class="navlabel">TOOLS</div>
+<button data-view="search"><span class="ico">⌕</span>Web search</button>
+<button data-view="about"><span class="ico">ⓘ</span>About</button>
 </nav>
-
-<main class="center">
-<div class="reactor">
-<div class="core"><span>J.A.</span></div>
-</div>
-<div class="search">
-<input id="query" placeholder="⌕  Search Jarvis..." onkeydown="if(event.key==='Enter')aiSearch()">
-</div>
-<div class="actions">
-<button class="action" onclick="aiSearch()">
-<strong>AI</strong><small>Chat · Research · More</small>
-</button>
-<button class="action" onclick="googleSearch()">
-<strong>Google</strong><small>Search the Web</small>
-</button>
-</div>
-<div id="message">JARVIS BROWSER · READY</div>
+<section class="content">
+<div class="eyebrow">PERSONAL ASSISTANT INTERFACE</div>
+<div class="reactor-wrap" aria-label="Animated Jarvis core"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="core"><span>J.A.</span></div></div>
+<div class="statusline"><i class="dot"></i><span id="status">READY FOR INPUT</span></div>
+<section class="chat" aria-label="Jarvis conversation">
+<div class="chathead"><strong>J.A.R.V.I.S. / CONSOLE</strong><span id="clock">--:--</span></div>
+<div class="messages" id="messages" aria-live="polite"><div class="msg jarvis">Interface initialised. Voice input and local controls are available. An AI provider connection has not yet been configured.</div></div>
+<div class="composer"><input id="prompt" autocomplete="off" placeholder="Enter a command or message…" aria-label="Message Jarvis"><button class="btn" id="mic" title="Start voice input" aria-label="Start voice input">MIC</button><button class="btn primary" id="send">SEND</button></div>
+</section>
+<div class="quick"><button data-command="What can you do?">Capabilities</button><button data-command="Open Google search">Web search</button><button data-command="Tell me the system status">System status</button></div>
+<p class="disclaimer">This is the working front-end prototype. It does not yet contain a connected AI model, cloud memory, subscriptions, or device-level security features. Those require a secure backend and provider integrations.</p>
+</section>
 </main>
-
-<aside class="right" id="rightPanel">
-<strong>TABS</strong>
-<div id="tabList"></div>
-<button onclick="newTab()">＋ New Tab</button>
-</aside>
+<footer><span>J.A.R.V.I.S. · CORE BUILD</span><span id="footerStatus">LOCAL INTERFACE</span></footer>
 </div>
-
-<div class="controls">
-<button onclick="setView('Floating')">Floating</button>
-<button onclick="setView('Workspace')">Workspace</button>
-<button onclick="zoom(-10)">−</button>
-<span id="zoom">100%</span>
-<button onclick="zoom(10)">＋</button>
-</div>
-
-<footer class="status">
-<span>● JARVIS BROWSER</span>
-<span id="view">FLOATING · READY</span>
-</footer>
-
+<div class="overlay" id="overlay"><section class="sheet"><h2 id="sheetTitle">SYSTEM</h2><p id="sheetText"></p><button class="btn" id="closeSheet">CLOSE</button></section></div>
 <script>
-let tabs=['Home','YouTube','GitHub'],active=0,scale=100;
-function message(t){document.getElementById('message').textContent=t}
-function render(){
- document.getElementById('tabs').innerHTML=tabs.map((t,i)=>
- `<button class="tab ${i===active?'active':''}" onclick="switchTab(${i})">${t} ×</button>`).join('')+
- `<button onclick="newTab()">＋</button>`;
- document.getElementById('tabList').innerHTML=tabs.map((t,i)=>
- `<button onclick="switchTab(${i})">${t} ${i===active?'●':''}</button>`).join('');
-}
-function switchTab(i){active=i;render();message('ACTIVE TAB / '+tabs[i].toUpperCase())}
-function newTab(){tabs.push('New Tab '+(tabs.length+1));active=tabs.length-1;render();message('NEW TAB CREATED')}
-function navigate(name,el){
- document.querySelectorAll('.side button').forEach(b=>b.classList.remove('selected'));
- el.classList.add('selected');message(name.toUpperCase()+' OPENED');
-}
-function aiSearch(){
- let q=document.getElementById('query').value.trim();
- if(!q)return message('ENTER A SEARCH FIRST');
- window.open('https://chatgpt.com/?q='+encodeURIComponent(q),'_blank');
-}
-function googleSearch(){
- let q=document.getElementById('query').value.trim();
- window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
-}
-function goAddress(){
- let v=document.getElementById('address').value.trim();
- if(!v)return;
- let target=/^https?:\/\//i.test(v)?v:'https://'+v;
- window.open(target,'_blank');
-}
-function bookmark(){
- let v=document.getElementById('address').value||tabs[active];
- let list=JSON.parse(localStorage.getItem('jarvisBookmarks')||'[]');
- list.push(v);localStorage.setItem('jarvisBookmarks',JSON.stringify(list));
- message('BOOKMARK SAVED');
-}
-function togglePanel(){
- let p=document.getElementById('rightPanel');
- p.style.display=p.style.display==='none'?'':'none';
-}
-function zoom(n){scale=Math.max(70,Math.min(130,scale+n));document.getElementById('zoom').textContent=scale+'%';document.querySelector('.layout').style.zoom=scale/100}
-function setView(v){document.getElementById('view').textContent=v.toUpperCase()+' VIEW';message(v.toUpperCase()+' VIEW SELECTED')}
-function clock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
-render();clock();setInterval(clock,1000);
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),messages=$('#messages'),promptBox=$('#prompt');
+function addMessage(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function say(text){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}}
+function respond(q){const s=q.toLowerCase();if(s.includes('capabilit'))return 'I can accept typed commands, capture speech where your browser supports it, speak responses, and open web searches. A live AI model still needs to be connected.';if(s.includes('status'))return 'The interface is running locally in your browser. Microphone support depends on browser permission. No AI API is configured.';if(s.includes('google')||s.includes('web search')){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');return 'Opening a Google search in a new tab.'}if(s==='help')return 'Try “What can you do?”, “Open Google search”, or “Tell me the system status”.';return 'I received your message. I am not connected to an AI model yet, so I cannot generate an intelligent answer. The next build step is a secure backend connection to an AI provider.'}
+function send(){const q=promptBox.value.trim();if(!q)return;addMessage(q,'user');promptBox.value='';const a=respond(q);addMessage(a,'jarvis');$('#status').textContent='COMMAND PROCESSED';}
+$('#send').addEventListener('click',send);promptBox.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.command;send()}));
+function clock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}clock();setInterval(clock,1000);
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#mic').addEventListener('click',()=>{if(!SpeechRecognition){addMessage('Speech recognition is not available in this browser. Try Safari with microphone permission, or use typed input.','jarvis');return}const r=new SpeechRecognition();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;$('#status').textContent='LISTENING';r.onresult=e=>{promptBox.value=e.results[0][0].transcript;$('#status').textContent='VOICE CAPTURED';send()};r.onerror=e=>{$('#status').textContent='MICROPHONE UNAVAILABLE';addMessage('Voice input error: '+e.error+'. Check browser microphone permission.','jarvis')};r.onend=()=>{if($('#status').textContent==='LISTENING')$('#status').textContent='READY FOR INPUT'};try{r.start()}catch(e){$('#status').textContent='VOICE INPUT UNAVAILABLE'}});
+function sheet(title,text){$('#sheetTitle').textContent=title;$('#sheetText').textContent=text;$('#overlay').classList.add('open')}
+$('#closeSheet').addEventListener('click',()=>$('#overlay').classList.remove('open'));$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')$('#overlay').classList.remove('open')});
+document.querySelectorAll('nav [data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=b.dataset.view;if(v==='home'){$('#status').textContent='READY FOR INPUT';return}if(v==='voice')sheet('VOICE CONTROLS','Tap MIC in the console to capture speech. Your browser may ask for microphone permission. Voice recognition support varies by browser and device.');if(v==='settings')sheet('SETTINGS','This prototype stores no API keys and has no account system yet. Provider keys must eventually be stored on a secure server, never in this page or a public GitHub repository.');if(v==='search')sheet('WEB SEARCH','Use the Web search quick command or type “Open Google search” in the console.');if(v==='about')sheet('ABOUT J.A.R.V.I.S.','This is the first core interface build: responsive mobile layout, animated reactor, chat console, speech capture where supported, and basic local commands. The AI backend is not connected yet.')}));
+</script></body></html>
