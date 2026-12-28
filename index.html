@@ -3,87 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050b16">
+<meta name="theme-color" content="#030914">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JARVIS">
-<title>J.A.R.V.I.S. — Personal Interface</title>
+<title>J.A.R.V.I.S. — Interface</title>
 <style>
-:root{color-scheme:dark;--bg:#050a13;--panel:#0a1422;--line:#17384d;--cyan:#00d9ff;--ice:#b9f7ff;--muted:#7295a8;--glow:0 0 24px #00c8ff25}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 35%,#0a2031 0,#050a13 52%,#02050a 100%);color:#e4faff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-button,input{font:inherit}button{color:inherit;cursor:pointer}.shell{max-width:1200px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
-header{height:68px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #163449;background:#050b14d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-.brand{font-size:18px;letter-spacing:.34em;font-weight:650;color:#d8faff;text-shadow:0 0 16px #00d9ff80}.brand b{color:var(--cyan);font-weight:500}.headright{margin-left:auto;text-align:right;font-size:10px;letter-spacing:.16em;color:#78bfd3}.headright strong{display:block;font-size:13px;color:#d9faff;letter-spacing:.08em;margin-top:4px}
-main{flex:1;display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:22px}
-nav{border:1px solid var(--line);background:#07111eaa;border-radius:12px;padding:12px;height:max-content;box-shadow:var(--glow)}
-.navlabel{font-size:9px;letter-spacing:.2em;color:#56879c;padding:10px 10px 8px}
-nav button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:transparent;padding:12px 10px;border-radius:8px;text-align:left;color:#a8c7d4;font-size:13px}
-nav button.active,nav button:hover{background:#0b2638;border-color:#14516b;color:#e7fbff}nav button.active .ico{color:var(--cyan)}.ico{width:18px;text-align:center;color:#6e9aad}
-.content{min-width:0;display:flex;flex-direction:column;align-items:center}
-.eyebrow{font-size:10px;letter-spacing:.26em;color:#67a6bc;margin:10px 0 0}
-.reactor-wrap{width:min(52vw,290px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:14px auto 10px}
-.ring{position:absolute;border:1px solid #1486a8;border-radius:50%;inset:2%;box-shadow:0 0 20px #00cfff20,inset 0 0 22px #00cfff13}
-.ring.r2{inset:11%;border-color:#1b6688;transform:rotate(28deg) scaleX(.83);border-style:dashed;animation:spin 36s linear infinite}
-.ring.r3{inset:21%;border-color:#35c9e7;box-shadow:0 0 28px #00d9ff28,inset 0 0 24px #00d9ff18}
-.ring.r4{inset:31%;border-color:#236b8d;transform:rotate(-24deg) scaleX(.78);border-style:dotted}
-.core{width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#1a6b88 0,#0b3048 42%,#061321 72%);border:1px solid #69eaff;box-shadow:0 0 18px #00d9ff75,inset 0 0 26px #00cfff45;z-index:1}
-.core span{font-size:clamp(24px,5vw,40px);letter-spacing:.12em;color:#d8fbff;text-shadow:0 0 18px #00d9ff}
-@keyframes spin{to{transform:rotate(388deg) scaleX(.83)}}
-.statusline{display:flex;align-items:center;gap:8px;color:#78b7c9;font-size:10px;letter-spacing:.2em;margin:0 0 18px}.dot{width:6px;height:6px;border-radius:50%;background:#55f2c2;box-shadow:0 0 10px #55f2c2}
-.chat{width:min(100%,700px);border:1px solid #17445c;background:linear-gradient(145deg,#091827ed,#06101c);border-radius:13px;padding:15px;box-shadow:var(--glow)}
-.chathead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.chathead strong{font-size:11px;letter-spacing:.18em;color:#a9ddec}.chathead span{font-size:10px;color:#638ca0}
-.messages{min-height:76px;max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
-.msg{font-size:13px;line-height:1.5;padding:10px 12px;border-radius:9px;max-width:92%;white-space:pre-wrap}.msg.jarvis{align-self:flex-start;background:#0c2637;border:1px solid #174c65;color:#c8eff8}.msg.user{align-self:flex-end;background:#10364b;border:1px solid #1b6885;color:#e7fbff}
-.composer{display:flex;gap:8px}.composer input{flex:1;min-width:0;background:#050d17;border:1px solid #1c4c64;border-radius:8px;padding:13px;color:#e8fbff;outline:none}.composer input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff18}
-.btn{border:1px solid #1b6684;background:linear-gradient(145deg,#10415b,#092337);border-radius:8px;padding:0 15px;color:#dffaff}.btn.primary{background:linear-gradient(145deg,#087ba0,#07506f);border-color:#20c7ec}.btn:disabled{opacity:.45}
-.quick{display:flex;gap:8px;flex-wrap:wrap;width:min(100%,700px);margin-top:12px}.quick button{font-size:11px;color:#8ebdcd;background:#071523;border:1px solid #173b50;border-radius:20px;padding:8px 12px}
-.disclaimer{width:min(100%,700px);margin:10px 0 18px;color:#55788a;font-size:10px;line-height:1.5;text-align:center}
-footer{border-top:1px solid #163449;padding:13px 20px;display:flex;justify-content:space-between;color:#58899d;font-size:9px;letter-spacing:.15em}
-.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.open{display:flex}.sheet{width:min(100%,560px);background:#0a1725;border:1px solid #1a5069;border-radius:18px 18px 0 0;padding:22px;box-shadow:0 -15px 55px #0009}.sheet h2{font-size:15px;letter-spacing:.12em}.sheet p{font-size:12px;line-height:1.6;color:#91b4c3}.sheet .btn{padding:11px 14px;margin-top:8px}
-@media(max-width:680px){header{height:58px;padding:0 15px}.brand{font-size:15px}main{display:block;padding:10px 14px 18px}nav{display:flex;overflow:auto;gap:4px;padding:6px;margin-bottom:8px}nav .navlabel{display:none}nav button{width:auto;flex:0 0 auto;padding:9px 11px;font-size:11px;white-space:nowrap}nav button .ico{width:auto}.reactor-wrap{width:min(62vw,255px);margin-top:12px}.eyebrow{font-size:9px}.chat{padding:12px}.messages{min-height:64px}.composer .btn{padding:0 12px}.disclaimer{font-size:9px}footer{padding:11px 14px;font-size:8px}}
+:root{color-scheme:dark;--cyan:#00d9ff;--ice:#c8f8ff;--blue:#0879b8;--muted:#6d91a8;--panel:rgba(7,21,37,.76);--line:rgba(68,190,230,.22);--glow:0 0 32px rgba(0,201,255,.16)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020711;color:#e9fbff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100dvh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 38%,#0b2940 0,#061322 38%,#020711 78%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(68,190,230,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(68,190,230,.13) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 45%,rgba(0,0,0,.56) 100%)}
+button,input{font:inherit}button{color:inherit;cursor:pointer}.app{position:relative;z-index:1;max-width:1440px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+.topbar{height:70px;padding:0 clamp(16px,3vw,38px);display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(2,9,19,.78);backdrop-filter:blur(22px);position:sticky;top:0;z-index:5}
+.brand{font-size:17px;font-weight:650;letter-spacing:.34em;text-shadow:0 0 20px #00d9ff60}.brand em{font-style:normal;color:var(--cyan)}.brand small{display:block;font-size:8px;letter-spacing:.38em;color:#5e9ab3;margin-top:5px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:22px}.system{font-size:9px;letter-spacing:.2em;color:#76a8bc;text-align:right}.system strong{display:block;color:#baf7ff;font-size:11px;letter-spacing:.14em;margin-top:4px}.pulse{display:inline-block;width:6px;height:6px;background:#4dffd0;border-radius:50%;box-shadow:0 0 12px #4dffd0;margin-right:7px}
+.clock{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.12em;color:#d9faff}
+.layout{flex:1;display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;padding:24px clamp(14px,3vw,38px) 28px}
+.sidebar{border:1px solid var(--line);border-radius:15px;background:var(--panel);backdrop-filter:blur(18px);padding:14px;height:max-content;box-shadow:var(--glow)}
+.navcap{font-size:8px;letter-spacing:.27em;color:#4f8da8;padding:10px 10px 9px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 11px;margin:2px 0;border:1px solid transparent;border-radius:9px;background:transparent;color:#8fb2c4;text-align:left;font-size:12px;transition:.2s}.navbtn .glyph{width:18px;text-align:center;font-size:15px;color:#55a9c7}.navbtn.active,.navbtn:hover{color:#e5fbff;background:linear-gradient(100deg,rgba(0,183,235,.17),rgba(0,75,120,.08));border-color:rgba(0,207,255,.28);box-shadow:inset 2px 0 #00d9ff}
+.sidebar-foot{border-top:1px solid var(--line);margin-top:18px;padding:14px 9px 3px;color:#527f96;font-size:9px;line-height:1.8;letter-spacing:.12em}
+.main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,310px);gap:20px;align-items:start}
+.stage{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 10px 0}
+.kicker{font-size:9px;letter-spacing:.34em;color:#6aa9c1;margin:9px 0 0}.headline{font-size:clamp(19px,3vw,27px);font-weight:350;letter-spacing:.16em;margin:12px 0 0;color:#e5fbff}.subhead{font-size:9px;letter-spacing:.2em;color:#6392a8;margin-top:8px}
+.orb-area{width:min(48vw,390px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:3px auto 0;isolation:isolate}
+.orb-area:before{content:"";position:absolute;inset:15%;border-radius:50%;background:#00bfff12;filter:blur(28px);animation:breathe 4s ease-in-out infinite}
+.orb{position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(59,214,255,.72);box-shadow:0 0 18px #00bfff2c,inset 0 0 24px #00bfff16;transform:rotateX(64deg);animation:orbit 22s linear infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:9%;border:1px dashed rgba(0,205,255,.48);border-radius:50%}.orb:after{inset:20%;border-style:solid;border-color:rgba(121,234,255,.45)}
+.orb.two{inset:12%;transform:rotateY(67deg) rotateX(8deg);animation:orbit2 17s linear infinite;border-color:#1f91bd}
+.orb.three{inset:19%;transform:rotateX(72deg) rotateZ(45deg);animation:orbit 13s linear infinite reverse;border-style:dotted;border-color:#5be7ff}
+.orb.four{inset:25%;transform:rotateY(70deg) rotateZ(28deg);animation:orbit2 27s linear infinite reverse;border-color:#2b83ad}
+.core{position:relative;width:36%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 27%,#b9faff 0,#4cdafa 8%,#087cae 27%,#07334f 56%,#020c19 76%);border:1px solid #a2f7ff;box-shadow:0 0 14px #00d9ff,inset 0 0 23px #a8f8ff80,0 0 75px #00aaff55;animation:corepulse 4s ease-in-out infinite;z-index:2}
+.core:before{content:"";position:absolute;inset:-12%;border:1px solid #70eaff75;border-radius:50%;box-shadow:0 0 25px #00d9ff35}.core span{font-size:clamp(24px,4vw,43px);font-weight:300;letter-spacing:.12em;color:white;text-shadow:0 0 18px white,0 0 30px #00d9ff}
+.orb-label{position:absolute;font-size:8px;letter-spacing:.23em;color:#70b7ce}.label-a{top:9%;left:3%}.label-b{right:0;top:43%}.label-c{bottom:10%;left:5%}
+@keyframes orbit{to{transform:rotateX(64deg) rotateZ(360deg)}}@keyframes orbit2{to{transform:rotateY(67deg) rotateX(8deg) rotateZ(360deg)}}@keyframes corepulse{50%{box-shadow:0 0 25px #00d9ff,inset 0 0 30px #a8f8ff90,0 0 95px #00aaff75}}@keyframes breathe{50%{opacity:.45;transform:scale(1.18)}} 
+.status{display:flex;align-items:center;gap:9px;font-size:9px;letter-spacing:.25em;color:#91c8d9;margin:-2px 0 18px}.status .pulse{width:5px;height:5px}
+.console{width:min(100%,760px);border:1px solid rgba(54,177,215,.32);border-radius:14px;background:linear-gradient(145deg,rgba(8,27,45,.94),rgba(3,13,25,.94));box-shadow:0 12px 45px #0007,var(--glow);text-align:left;overflow:hidden}
+.console-head{height:39px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:rgba(12,48,69,.48);border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.2em;color:#a8d9e8}.console-head span:last-child{color:#5e9ab1;font-size:8px}
+.messages{min-height:78px;max-height:180px;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}.msg{max-width:92%;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.55;white-space:pre-wrap}.msg.ai{align-self:flex-start;color:#c9eff7;background:rgba(11,48,68,.7);border:1px solid #1a5a76}.msg.user{align-self:flex-end;color:#edfcff;background:rgba(0,104,147,.35);border:1px solid #167fa5}
+.composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#030c17}.composer input{min-width:0;flex:1;background:#071827;border:1px solid #1c536c;border-radius:8px;padding:12px;color:#e8fbff;outline:none;font-size:12px}.composer input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff18}.btn{border:1px solid #1c7899;border-radius:8px;background:linear-gradient(145deg,#104563,#09263b);padding:0 14px;font-size:10px;letter-spacing:.12em;color:#dffaff}.btn.primary{background:linear-gradient(145deg,#078bb4,#075274);border-color:#43dafa;box-shadow:0 0 14px #00bfff22}.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.quick button{font-size:9px;letter-spacing:.08em;color:#8dbccc;background:rgba(4,19,32,.8);border:1px solid #19455c;border-radius:20px;padding:8px 12px}
+.rightcol{display:flex;flex-direction:column;gap:13px}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);backdrop-filter:blur(15px);padding:15px;box-shadow:var(--glow)}.panel-title{font-size:9px;letter-spacing:.22em;color:#8fc9dc;margin-bottom:13px}.metric{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid rgba(68,190,230,.1);font-size:10px;color:#6f9db2}.metric strong{font-size:10px;color:#c7f4ff;font-weight:500}.meter{height:3px;background:#0a3045;border-radius:5px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#0878ad,#00e0ff);box-shadow:0 0 12px #00d9ff}.mini-orbit{display:flex;align-items:center;gap:10px;color:#8bb9ca;font-size:10px;line-height:1.5}.mini-core{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #53dfff;background:radial-gradient(circle,#4cdafa,#06304c 70%);box-shadow:0 0 18px #00bfff55}
+.note{font-size:9px;color:#557f94;line-height:1.6;margin:13px auto 0;max-width:650px;text-align:center}
+footer{border-top:1px solid var(--line);padding:13px clamp(16px,3vw,38px);display:flex;justify-content:space-between;color:#527f96;font-size:8px;letter-spacing:.2em}
+.sheet-bg{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:flex-end;justify-content:center}.sheet-bg.open{display:flex}.sheet{width:min(100%,520px);padding:23px 20px calc(22px + env(safe-area-inset-bottom));border:1px solid #27728d;border-radius:18px 18px 0 0;background:#071725;box-shadow:0 -15px 60px #000b}.sheet h2{font-size:13px;letter-spacing:.2em}.sheet p{font-size:12px;line-height:1.65;color:#9fc1ce}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px;padding-top:13px}.sidebar{display:flex;overflow:auto;gap:4px;padding:6px;border-radius:10px}.navcap,.sidebar-foot{display:none}.navbtn{width:auto;flex:0 0 auto;padding:9px 11px;font-size:10px;white-space:nowrap}.navbtn .glyph{width:auto}.main{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.orb-area{width:min(65vw,330px)}.stage{padding:0 2px}}
+@media(max-width:520px){.topbar{height:59px;padding:0 14px}.brand{font-size:14px}.brand small{font-size:7px}.clock{font-size:12px}.system{font-size:8px}.top-right{gap:12px}.layout{padding:10px 11px 20px}.rightcol{grid-template-columns:1fr 1fr;gap:8px}.panel{padding:11px}.panel-title{font-size:8px}.orb-area{width:min(76vw,310px);margin:0 auto}.headline{font-size:19px}.subhead{font-size:8px}.composer{gap:6px;padding:8px}.composer input{padding:11px 9px;font-size:11px}.btn{padding:0 10px;font-size:9px}.messages{min-height:70px;padding:10px}.msg{font-size:11px}.quick button{font-size:8px;padding:7px 10px}footer{font-size:7px;padding:11px 13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><div class="shell">
-<header><div class="brand">J.A.R.V.I.S.<b> / </b>CORE</div><div class="headright">SYSTEM STATUS<strong><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>INTERFACE ONLINE</strong></div></header>
-<main>
-<nav aria-label="Main navigation">
-<div class="navlabel">SYSTEM</div>
-<button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
-<button data-view="voice"><span class="ico">◉</span>Voice</button>
-<button data-view="settings"><span class="ico">⚙</span>Settings</button>
-<div class="navlabel">TOOLS</div>
-<button data-view="search"><span class="ico">⌕</span>Web search</button>
-<button data-view="about"><span class="ico">ⓘ</span>About</button>
-</nav>
-<section class="content">
-<div class="eyebrow">PERSONAL ASSISTANT INTERFACE</div>
-<div class="reactor-wrap" aria-label="Animated Jarvis core"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="core"><span>J.A.</span></div></div>
-<div class="statusline"><i class="dot"></i><span id="status">READY FOR INPUT</span></div>
-<section class="chat" aria-label="Jarvis conversation">
-<div class="chathead"><strong>J.A.R.V.I.S. / CONSOLE</strong><span id="clock">--:--</span></div>
-<div class="messages" id="messages" aria-live="polite"><div class="msg jarvis">Interface initialised. Voice input and local controls are available. An AI provider connection has not yet been configured.</div></div>
-<div class="composer"><input id="prompt" autocomplete="off" placeholder="Enter a command or message…" aria-label="Message Jarvis"><button class="btn" id="mic" title="Start voice input" aria-label="Start voice input">MIC</button><button class="btn primary" id="send">SEND</button></div>
+<body><div class="app">
+<header class="topbar"><div class="brand">J.A.R.V.I.S.<em> / </em>CORE<small>PERSONAL INTELLIGENCE SYSTEM</small></div><div class="top-right"><div class="system"><span class="pulse"></span>SYSTEM STATUS<strong>INTERFACE ONLINE</strong></div><div class="clock" id="clock">--:--:--</div></div></header>
+<div class="layout">
+<aside class="sidebar" aria-label="Navigation">
+<button class="navbtn active" data-view="overview"><span class="glyph">⌂</span>Overview</button><button class="navbtn" data-view="voice"><span class="glyph">◉</span>Voice</button><button class="navbtn" data-view="memory"><span class="glyph">▤</span>Memory</button><button class="navbtn" data-view="settings"><span class="glyph">⚙</span>Settings</button><button class="navbtn" data-view="search"><span class="glyph">⌕</span>Search</button>
+<div class="sidebar-foot">CORE BUILD 01<br>LOCAL INTERFACE<br>AI LINK: NOT CONNECTED</div>
+</aside>
+<main class="main">
+<section class="stage">
+<div class="kicker">PERSONAL ASSISTANT • SYSTEM CORE</div><h1 class="headline">AT YOUR COMMAND</h1><div class="subhead">ADAPTIVE INTERFACE // INITIALISING</div>
+<div class="orb-area" aria-label="Animated holographic JARVIS core"><div class="orb"></div><div class="orb two"></div><div class="orb three"></div><div class="orb four"></div><div class="core"><span>J.A.</span></div><span class="orb-label label-a">CORE / 01</span><span class="orb-label label-b">ONLINE</span><span class="orb-label label-c">NEURAL LINK STANDBY</span></div>
+<div class="status"><i class="pulse"></i><span id="status">SYSTEM READY • AWAITING INPUT</span></div>
+<section class="console"><div class="console-head"><span>J.A.R.V.I.S. // COMMAND CONSOLE</span><span>SECURE LOCAL SESSION</span></div><div class="messages" id="messages" aria-live="polite"><div class="msg ai">Good day. Core interface initialised. I can process local commands and open web searches. An AI provider has not yet been connected.</div></div><div class="composer"><input id="prompt" autocomplete="off" placeholder="Speak or enter a command..." aria-label="Message Jarvis"><button class="btn" id="mic" aria-label="Start voice input">MIC</button><button class="btn primary" id="send">EXECUTE</button></div></section>
+<div class="quick"><button data-command="System status">SYSTEM STATUS</button><button data-command="What can you do?">CAPABILITIES</button><button data-command="Open Google search">WEB SEARCH</button></div>
+<p class="note">Prototype mode. Live AI, cloud memory and device automation are not connected yet. This interface does not claim access to your device or private data.</p>
 </section>
-<div class="quick"><button data-command="What can you do?">Capabilities</button><button data-command="Open Google search">Web search</button><button data-command="Tell me the system status">System status</button></div>
-<p class="disclaimer">This is the working front-end prototype. It does not yet contain a connected AI model, cloud memory, subscriptions, or device-level security features. Those require a secure backend and provider integrations.</p>
-</section>
-</main>
-<footer><span>J.A.R.V.I.S. · CORE BUILD</span><span id="footerStatus">LOCAL INTERFACE</span></footer>
-</div>
-<div class="overlay" id="overlay"><section class="sheet"><h2 id="sheetTitle">SYSTEM</h2><p id="sheetText"></p><button class="btn" id="closeSheet">CLOSE</button></section></div>
+<aside class="rightcol">
+<section class="panel"><div class="panel-title">SYSTEM DIAGNOSTICS</div><div class="metric"><span>Interface</span><strong>ONLINE</strong></div><div class="metric"><span>AI connection</span><strong id="aiState">OFFLINE</strong></div><div class="metric"><span>Voice input</span><strong id="voiceState">CHECKING</strong></div><div class="metric"><span>Local session</span><strong>ACTIVE</strong></div><div class="meter"><i></i></div></section>
+<section class="panel"><div class="panel-title">CORE MODULE</div><div class="mini-orbit"><div class="mini-core"></div><div>J.A.R.V.I.S.<br><span style="color:#5d91a9">CORE INTERFACE</span></div></div><div class="metric"><span>Build</span><strong>0.2.0</strong></div><div class="metric"><span>Environment</span><strong>BROWSER</strong></div></section>
+<section class="panel"><div class="panel-title">QUICK ACCESS</div><div class="metric"><span>Search engine</span><strong>GOOGLE</strong></div><div class="metric"><span>Speech output</span><strong id="speechState">CHECKING</strong></div><div class="metric"><span>Data storage</span><strong>LOCAL ONLY</strong></div></section>
+</aside>
+</main></div>
+<footer><span>J.A.R.V.I.S. // CORE INTERFACE</span><span>DESIGNED FOR MOBILE + DESKTOP</span></footer></div>
+<div class="sheet-bg" id="sheetBg"><section class="sheet"><h2 id="sheetTitle">SYSTEM</h2><p id="sheetText"></p><button class="btn" id="closeSheet">CLOSE</button></section></div>
 <script>
-const $=s=>document.querySelector(s),messages=$('#messages'),promptBox=$('#prompt');
-function addMessage(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
-function say(text){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}}
-function respond(q){const s=q.toLowerCase();if(s.includes('capabilit'))return 'I can accept typed commands, capture speech where your browser supports it, speak responses, and open web searches. A live AI model still needs to be connected.';if(s.includes('status'))return 'The interface is running locally in your browser. Microphone support depends on browser permission. No AI API is configured.';if(s.includes('google')||s.includes('web search')){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');return 'Opening a Google search in a new tab.'}if(s==='help')return 'Try “What can you do?”, “Open Google search”, or “Tell me the system status”.';return 'I received your message. I am not connected to an AI model yet, so I cannot generate an intelligent answer. The next build step is a secure backend connection to an AI provider.'}
-function send(){const q=promptBox.value.trim();if(!q)return;addMessage(q,'user');promptBox.value='';const a=respond(q);addMessage(a,'jarvis');$('#status').textContent='COMMAND PROCESSED';}
-$('#send').addEventListener('click',send);promptBox.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.command;send()}));
-function clock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}clock();setInterval(clock,1000);
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('#mic').addEventListener('click',()=>{if(!SpeechRecognition){addMessage('Speech recognition is not available in this browser. Try Safari with microphone permission, or use typed input.','jarvis');return}const r=new SpeechRecognition();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;$('#status').textContent='LISTENING';r.onresult=e=>{promptBox.value=e.results[0][0].transcript;$('#status').textContent='VOICE CAPTURED';send()};r.onerror=e=>{$('#status').textContent='MICROPHONE UNAVAILABLE';addMessage('Voice input error: '+e.error+'. Check browser microphone permission.','jarvis')};r.onend=()=>{if($('#status').textContent==='LISTENING')$('#status').textContent='READY FOR INPUT'};try{r.start()}catch(e){$('#status').textContent='VOICE INPUT UNAVAILABLE'}});
-function sheet(title,text){$('#sheetTitle').textContent=title;$('#sheetText').textContent=text;$('#overlay').classList.add('open')}
-$('#closeSheet').addEventListener('click',()=>$('#overlay').classList.remove('open'));$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')$('#overlay').classList.remove('open')});
-document.querySelectorAll('nav [data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=b.dataset.view;if(v==='home'){$('#status').textContent='READY FOR INPUT';return}if(v==='voice')sheet('VOICE CONTROLS','Tap MIC in the console to capture speech. Your browser may ask for microphone permission. Voice recognition support varies by browser and device.');if(v==='settings')sheet('SETTINGS','This prototype stores no API keys and has no account system yet. Provider keys must eventually be stored on a secure server, never in this page or a public GitHub repository.');if(v==='search')sheet('WEB SEARCH','Use the Web search quick command or type “Open Google search” in the console.');if(v==='about')sheet('ABOUT J.A.R.V.I.S.','This is the first core interface build: responsive mobile layout, animated reactor, chat console, speech capture where supported, and basic local commands. The AI backend is not connected yet.')}));
+const $=s=>document.querySelector(s),messages=$('#messages'),input=$('#prompt');
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}}
+function answer(q){const s=q.toLowerCase();if(s.includes('capabilit'))return 'I can process a small set of local commands, capture speech where your browser supports it, speak responses, and open web searches. A live AI model is not connected yet.';if(s.includes('status'))return 'Interface online. Local session active. AI provider offline. Browser speech recognition: '+(window.SpeechRecognition||window.webkitSpeechRecognition?'available':'not detected')+'.';if(s.includes('google')||s.includes('web search')||s.startsWith('search ')){const term=s.startsWith('search ')?q.slice(7):q;window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank','noopener');return 'Opening your search in a new tab.'}if(s.includes('time'))return 'The current local time is '+new Date().toLocaleTimeString()+'.';return 'Command received. I am not connected to an AI model yet, so I cannot reason about that request. The next engineering step is connecting a model through a secure backend.'}
+function send(){const q=input.value.trim();if(!q)return;add(q,'user');input.value='';const a=answer(q);add(a,'ai');$('#status').textContent='COMMAND EXECUTED';}
+$('#send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.command;send()}));
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}tick();setInterval(tick,1000);
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;$('#voiceState').textContent=Recognition?'AVAILABLE':'UNAVAILABLE';$('#speechState').textContent='speechSynthesis'in window?'AVAILABLE':'UNAVAILABLE';
+$('#mic').addEventListener('click',()=>{if(!Recognition){add('Speech recognition is not supported in this browser. You can still type commands.','ai');return}const r=new Recognition();r.lang='en-US';r.interimResults=false;$('#status').textContent='LISTENING...';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=e=>{add('Microphone error: '+e.error+'. Check Opera GX microphone permissions.','ai');$('#status').textContent='VOICE INPUT ERROR'};r.onend=()=>{if($('#status').textContent==='LISTENING...')$('#status').textContent='SYSTEM READY'};try{r.start()}catch(e){$('#status').textContent='VOICE UNAVAILABLE'}});
+function openSheet(title,text){$('#sheetTitle').textContent=title;$('#sheetText').textContent=text;$('#sheetBg').classList.add('open')}$('#closeSheet').onclick=()=>$('#sheetBg').classList.remove('open');$('#sheetBg').addEventListener('click',e=>{if(e.target.id==='sheetBg')$('#sheetBg').classList.remove('open')});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=b.dataset.view;if(v==='overview'){$('#status').textContent='SYSTEM READY • AWAITING INPUT';return}const copy={voice:['VOICE MODULE','Tap MIC in the command console. Speech recognition depends on browser support and microphone permission.'],memory:['MEMORY MODULE','Local preferences and persistent assistant memory have not been implemented yet. This build does not upload or store your conversations.'],settings:['SYSTEM SETTINGS','This prototype has no API keys or account settings. Future provider credentials must be stored securely on a backend, never in public browser code or GitHub.'],search:['WEB SEARCH','Type “Open Google search” or “Search [your topic]” in the command console.']};openSheet(...copy[v])}));
 </script></body></html>
