@@ -30,6 +30,114 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}.app{position:rela
 @media(max-width:1050px){.workspace{grid-template-columns:170px minmax(0,1fr);}.tabs-panel{display:none}.brand{min-width:185px}.weather{padding:0 10px}.weather .time{font-size:16px}}
 @media(max-width:680px){.hand-note{display:none}.core{width:176px;height:176px;margin-bottom:13px}.wordmark{font-size:clamp(25px,7vw,35px)}.wordline{margin-bottom:5px}.microline{font-size:8px;margin-bottom:14px}.browser-head{padding:7px 9px 0}.tabrow{height:36px;gap:5px}.brand{min-width:auto;padding:0 6px;font-size:13px;letter-spacing:.1em}.slashes{font-size:24px;margin-right:5px}.tab{padding:0 9px;font-size:11px;gap:6px}.tab .close{margin-left:3px}.tab:nth-child(n+3){display:none}.newtab{width:34px;font-size:20px}.weather{display:none}.toolbar{height:50px;gap:3px}.toolbtn{min-width:33px;font-size:20px}.address{height:37px;padding:0 9px;gap:7px}.address input{font-size:12px}.workspace{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:12px 10px 10px;min-height:0}.side{order:0;padding:7px;border-radius:11px}.logo-mark{display:none}.nav{flex-direction:row;overflow-x:auto;gap:3px}.nav button{width:auto;flex:0 0 auto;padding:9px 10px;font-size:10px;gap:6px}.nav button .ico{font-size:14px;width:auto}.side-note{display:none}.center{order:1;padding:18px 3px 25px}.wordmark{font-size:clamp(27px,8vw,40px);letter-spacing:.14em}.wordline{margin-bottom:38px}.searchbox{height:56px;padding:0 13px;gap:10px}.searchbox .magnify{font-size:24px}.searchbox input{font-size:14px}.shortcuts{gap:9px;margin-top:18px}.shortcut{min-height:76px;gap:8px;border-radius:11px}.shortcut .symbol{font-size:25px}.shortcut .g{font-size:33px}.shortcut strong{font-size:14px}.shortcut small{font-size:9px}.bottom{margin:0 10px 10px;gap:6px;padding:7px 8px;flex-wrap:wrap}.bottom label{font-size:9px}.bottom button{padding:7px 8px;font-size:9px}.sep{margin:0 3px;height:22px}.zoom span{padding:7px 8px;font-size:10px}.zoom button{padding:7px 8px}.ready{padding:7px 8px;font-size:9px;gap:6px}.ready .green{width:7px;height:7px}}
 @media(max-width:380px){.nav button{padding:8px 7px}.nav button .ico{display:none}.bottom{font-size:8px}.bottom label{display:none}.ready{margin-left:auto}.shortcut small{display:none}}
+
+/* Orientation-aware layouts: preserve the reference browser composition in both phone positions. */
+@media (orientation:landscape) and (max-width:950px) {
+  html,body{height:100%;min-height:100%;overflow:hidden}
+  .app{height:100dvh;min-height:0}
+  .browser-head{padding:4px 9px 0}
+  .tabrow{height:31px;gap:5px}
+  .brand{min-width:132px;padding:0 5px;font-size:12px;letter-spacing:.12em}
+  .slashes{font-size:22px;margin-right:5px}
+  .tab{padding:0 8px;font-size:10px;gap:5px}
+  .tab .close{margin-left:4px;font-size:15px}
+  .newtab{width:31px;font-size:19px}
+  .weather{padding:0 7px;gap:6px}
+  .weather-icon{font-size:17px}
+  .weather strong{font-size:12px}
+  .weather small{font-size:8px}
+  .weather .time{font-size:13px;padding-left:8px;margin-left:2px}
+  .toolbar{height:39px;gap:3px}
+  .toolbtn{height:30px;min-width:29px;font-size:17px}
+  .address{height:30px;padding:0 8px;gap:6px}
+  .address input{font-size:11px}
+  .workspace{flex:1;min-height:0;grid-template-columns:125px minmax(0,1fr) 170px;gap:9px;padding:8px 9px}
+  .side{display:block;padding:8px 6px;transform:none;border-radius:11px}
+  .logo-mark{width:47px;height:47px;margin:2px auto 9px;font-size:22px}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav button{padding:6px 7px;font-size:10px;gap:6px}
+  .nav button .ico{font-size:13px;width:15px}
+  .side-note{margin:9px 4px 0;padding-top:7px;font-size:7px}
+  .tabs-panel{display:block;padding:7px 6px;transform:none;border-radius:11px}
+  .panel-head{font-size:11px;padding:1px 4px 6px}
+  .tabcard{gap:6px;margin-top:5px;padding:6px 5px;border-radius:7px}
+  .tabbadge{width:27px;height:27px;font-size:12px}
+  .tabcard strong{font-size:10px}
+  .tabcard small{font-size:8px;margin-top:2px}
+  .tabcard.add{font-size:9px}
+  .center{padding:0 3px;min-height:0;overflow:visible}
+  .hand-note{top:2%;right:1%;font-size:8px}
+  .core{width:clamp(88px,22vh,125px);height:clamp(88px,22vh,125px);margin:0 auto 3px}
+  .core-center{font-size:22px}
+  .wordmark{font-size:clamp(20px,4vh,28px);letter-spacing:.19em}
+  .wordline{margin:3px 0 5px;width:40%}
+  .microline{font-size:6px;margin:0 0 7px;letter-spacing:.17em}
+  .searchbox{height:39px;padding:0 10px;gap:8px;border-radius:9px}
+  .searchbox .magnify{font-size:19px}
+  .searchbox input{font-size:11px}
+  .searchbox .caret{height:21px}
+  .shortcuts{gap:8px;margin-top:9px}
+  .shortcut{min-height:43px;gap:6px;border-radius:8px}
+  .shortcut .symbol{font-size:20px}
+  .shortcut .g{font-size:23px}
+  .shortcut strong{font-size:11px}
+  .shortcut small{font-size:7px;margin-top:1px}
+  .bottom{margin:0 9px 6px;min-height:34px;flex-wrap:nowrap;padding:3px 7px;gap:5px}
+  .bottom label{font-size:8px}
+  .bottom button{padding:5px 7px;font-size:8px}
+  .sep{height:17px;margin:0 3px}
+  .zoom span{padding:5px 7px;font-size:8px}
+  .zoom button{padding:5px 7px}
+  .ready{padding:5px 7px;font-size:8px;gap:5px}
+  .ready .green{width:6px;height:6px}
+}
+@media (orientation:portrait) and (max-width:680px) {
+  html,body{min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto}
+  .app{min-height:100dvh;height:auto}
+  .browser-head{padding:7px 8px 0}
+  .tabrow{height:35px}
+  .brand{min-width:auto}
+  .weather{display:none}
+  .workspace{display:flex;flex-direction:column;align-items:stretch;gap:11px;padding:10px 9px;min-height:0}
+  .side{display:block;order:0;padding:6px;transform:none}
+  .logo-mark{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:3px;scrollbar-width:none}
+  .nav button{width:auto;flex:0 0 auto;padding:8px 9px;font-size:10px;gap:5px}
+  .nav button .ico{display:inline;width:auto;font-size:13px}
+  .side-note{display:none}
+  .center{order:1;padding:15px 2px 17px}
+  .hand-note{display:none}
+  .core{width:clamp(142px,42vw,180px);height:clamp(142px,42vw,180px);margin-bottom:8px}
+  .wordmark{font-size:clamp(27px,8vw,37px);letter-spacing:.15em}
+  .wordline{margin:5px 0 8px;width:48%}
+  .microline{font-size:7px;letter-spacing:.16em;margin-bottom:11px}
+  .searchbox{height:52px;padding:0 12px;gap:9px}
+  .searchbox .magnify{font-size:23px}
+  .searchbox input{font-size:14px}
+  .shortcuts{gap:8px;margin-top:13px}
+  .shortcut{min-height:66px;gap:7px}
+  .shortcut .symbol{font-size:25px}
+  .shortcut .g{font-size:32px}
+  .shortcut strong{font-size:14px}
+  .shortcut small{font-size:8px}
+  .tabs-panel{display:block;order:2;padding:8px 9px;transform:none}
+  .panel-head{font-size:12px;padding:1px 5px 6px}
+  .tabs-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .panel-head{grid-column:1/-1}
+  .tabcard{margin:0;padding:7px 5px;gap:5px;min-width:0}
+  .tabbadge{width:27px;height:27px;font-size:12px}
+  .tabcard strong{font-size:9px}
+  .tabcard small{font-size:7px}
+  .tabcard.add{grid-column:1/-1;min-height:30px}
+  .bottom{margin:0 9px 9px;min-height:42px;gap:5px;padding:5px 7px;flex-wrap:nowrap}
+  .bottom label{font-size:8px}
+  .bottom button{padding:6px 7px;font-size:8px}
+  .sep{height:18px;margin:0 2px}
+  .zoom span{padding:6px 6px;font-size:8px}
+  .zoom button{padding:6px 6px}
+  .ready{padding:6px 6px;font-size:8px;gap:4px}
+  .ready .green{width:6px;height:6px}
+}
 </style>
 </head>
 <body><div class="app">
