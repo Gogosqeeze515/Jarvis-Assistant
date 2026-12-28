@@ -1,41 +1,20 @@
-# J.A.R.V.I.S. Core
+# JARVIS AI backend
 
-A mobile-first personal-assistant interface prototype.
+The GitHub Pages website is static. AI runs in a separate Cloudflare Worker using the Workers AI binding.
 
-## Current build
+## Deploy the AI
 
-- Responsive iPhone and desktop layout
-- Animated J.A. reactor interface
-- Chat-style command console
-- Speech capture where the browser supports the Web Speech API
-- Browser speech output where supported
-- Basic local commands and Google search hand-off
-- Settings/about panels that explain current capabilities
+1. Have a parent/guardian help with the Cloudflare account and any billing settings.
+2. In Cloudflare, create a Worker named `jarvis-ai-api`.
+3. Deploy the code in `worker.js`.
+4. Add a Workers AI binding named `AI` in the Worker settings, or deploy using the included `wrangler.toml`.
+5. In Worker settings, add a secret named `JARVIS_ACCESS_KEY`. Use a unique random passphrase at least 20 characters long. Do not put this secret in GitHub.
+6. Deploy/redeploy the Worker.
+7. Test `https://YOUR-WORKER.workers.dev/health`.
+8. Open JARVIS, tap AI, enter the Worker URL and the same private access key, then Save.
 
-## Important limitations
+The model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Cloudflare lists it in its Workers AI model catalogue and documents the AI binding. Usage limits and possible charges depend on the Cloudflare account and current pricing. Check with a parent/guardian before enabling billing.
 
-This is a front-end prototype, not a connected AI assistant yet. It does not currently include:
-- An AI provider or model API connection
-- Server-side memory or user accounts
-- Subscription billing or entitlement checks
-- Native iOS Action Button integration
-- Device-wide spam filtering, antivirus, or ad blocking
+## Current prototype limitations
 
-Do not put API keys, passwords, or tokens in this repository or in browser JavaScript.
-
-## Next engineering steps
-
-1. Add a small server-side API endpoint that proxies requests to a chosen AI provider.
-2. Store provider credentials in the hosting platform's encrypted environment variables.
-3. Add request limits, error handling, and basic abuse protection.
-4. Connect the chat console to that endpoint.
-5. Add authentication and server-side plan entitlements before implementing subscriptions.
-6. Build a native iOS Shortcut for Action Button launch; a web page alone cannot register as an iOS Action Button action.
-
-## Preview
-
-The prototype is served by the repository's index.html. Open the deployed site on iPhone and use Safari's Share menu → Add to Home Screen to install the web app shortcut.
-
-## Development branch
-
-Current work is on jarvis-core-build. The main branch has not been changed.
+This provides a real model-backed chat endpoint after deployment. It does not yet include user accounts, durable chat storage, per-user quotas, payments, or subscription entitlement enforcement. The access key is a basic single-owner gate, not production-grade user authentication. Do not share it.
