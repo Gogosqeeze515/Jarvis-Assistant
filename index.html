@@ -90,10 +90,47 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}.app{position:rela
   .zoom button{padding:5px 7px}
   .ready{padding:5px 7px;font-size:8px;gap:5px}
   .ready .green{width:6px;height:6px}
+  /* Fit the complete portrait dashboard inside one phone viewport. */
+  .browser-head{flex:none;padding:5px 7px 0}
+  .tabrow{height:31px}
+  .toolbar{height:42px}
+  .toolbtn{height:30px;min-width:28px;font-size:17px}
+  .address{height:31px}
+  .workspace{flex:1;min-height:0;overflow:hidden;gap:5px;padding:6px 7px 4px}
+  .side{flex:none;padding:4px}
+  .nav{justify-content:space-between;overflow:hidden}
+  .nav button{padding:6px 5px;font-size:9px;gap:4px}
+  .nav button .ico{font-size:11px}
+  .center{flex:1;min-height:0;justify-content:center;overflow:hidden;padding:3px 2px 5px}
+  .core{width:clamp(94px,24vh,142px);height:clamp(94px,24vh,142px);margin:0 auto 4px}
+  .core-center{font-size:25px}
+  .wordmark{font-size:clamp(23px,6vw,31px);margin:0}
+  .wordline{margin:3px 0 5px}
+  .microline{font-size:6px;margin:0 0 7px}
+  .searchbox{height:43px;flex:none}
+  .shortcuts{margin-top:7px;flex:none}
+  .shortcut{min-height:48px}
+  .shortcut .symbol{font-size:21px}
+  .shortcut .g{font-size:26px}
+  .shortcut strong{font-size:12px}
+  .shortcut small{font-size:7px}
+  .tabs-panel{flex:none;order:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px 6px}
+  .panel-head{grid-column:1/-1;font-size:10px;padding:0 3px 3px}
+  .panel-head span:last-child{display:none}
+  .tabcard{padding:4px;gap:3px;justify-content:center}
+  .tabbadge{width:21px;height:21px;font-size:10px}
+  .tabcard strong{font-size:8px}
+  .tabcard small{display:none}
+  .tabcard.add{grid-column:auto;min-height:27px;font-size:8px}
+  .bottom{flex:none;margin:0 7px 6px;min-height:34px;padding:3px 5px;gap:4px}
+  .bottom label{font-size:7px}
+  .bottom button{padding:4px 5px;font-size:7px}
+  .zoom span,.zoom button{padding:4px 5px;font-size:7px}
+  .ready{padding:4px 5px;font-size:7px}
 }
 @media (orientation:portrait) and (max-width:680px) {
-  html,body{min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto}
-  .app{min-height:100dvh;height:auto}
+  html,body{height:100%;min-height:100%;overflow:hidden}
+  .app{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   .browser-head{padding:7px 8px 0}
   .tabrow{height:35px}
   .brand{min-width:auto}
