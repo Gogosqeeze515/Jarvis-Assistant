@@ -40,9 +40,9 @@
 <script>
 const $=s=>document.querySelector(s);let toastTimer;let tabs=[{id:'home',name:'Home',url:'',icon:''}];let active='home';let nextId=1;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2400)}
-function navigate(q){q=(q||'').trim();if(!q)return;let target;if(/^https?:\\/\\//i.test(q))target=q;else if(/^[\\w-]+\\.[a-z]{2,}(\\/.*)?$/i.test(q))target='https://'+q;else target='https://www.google.com/search?q='+encodeURIComponent(q);openTab(target,hostName(target))}
-function hostName(url){try{return new URL(url).hostname.replace(/^www\\./,'').split('.')[0].replace(/^./,s=>s.toUpperCase())}catch(e){return 'Website'}}
-function favicon(url){try{return 'https://www.google.com/s2/favicons?domain='+encodeURIComponent(new URL(url).hostname)+'&sz=64'}catch(e){return ''}}
+function navigate(q){q=(q||'').trim();if(!q)return;let target;if(q.startsWith('https://')||q.startsWith('http://'))target=q;else if(q.includes('.')&&!q.includes(' '))target='https://'+q;else target='https://www.google.com/search?q='+encodeURIComponent(q);openTab(target,hostName(target))}
+function hostName(url){try{return new URL(url).hostname.replace('www.','').split('.')[0].replace(/^./,s=>s.toUpperCase())}catch(e){return 'Website'}}
+function favicon(url){try{return 'https://www.google.com/s2/favicons?domain='+encodeURIComponent(new URL(url).hostname)+'&sz=64'}catch(e){return ''}}catch(e){return ''}}
 function openTab(url,name){const id='tab'+nextId++;tabs.push({id,name,url,icon:favicon(url)});selectTab(id);renderTabs()}
 function selectTab(id){active=id;const t=tabs.find(x=>x.id===id);$('#homePage').style.display=id==='home'?'flex':'none';$('#pageView').classList.toggle('active',id!=='home');if(id!=='home'&&t){$('#pageTitle').textContent=t.name+' — '+t.url;$('#pageFrame').src=t.url;$('#openExternal').href=t.url;$('#url').value=t.url}else{$('#url').value='';$('#pageFrame').src='about:blank'}renderTabs()}
 function closeTab(id){if(id==='home')return;const i=tabs.findIndex(x=>x.id===id);if(i<0)return;const wasActive=active===id;tabs.splice(i,1);if(wasActive)selectTab(tabs[Math.max(0,i-1)].id);else renderTabs()}
