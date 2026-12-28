@@ -54,7 +54,7 @@ button{background:transparent;border:0}
 <script>
 const $=s=>document.querySelector(s);let toastTimer;let tabs=[{id:'home',name:'Home',url:'',icon:'',domain:'This Page'}];let active='home';let nextId=1;let zoom=100;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2600)}
-function hostName(url){try{return new URL(url).hostname.replace(/^www\\./,'').split('.')[0].replace(/^./,s=>s.toUpperCase())}catch(e){return 'Website'}}
+function hostName(url){try{return new URL(url).hostname.replace(/^www\./,'').split('.')[0].replace(/^./,s=>s.toUpperCase())}catch(e){return 'Website'}}
 function favicon(url){try{return 'https://www.google.com/s2/favicons?domain='+encodeURIComponent(new URL(url).hostname)+'&sz=128'}catch(e){return ''}}
 function navigate(q){q=(q||'').trim();if(!q)return;let target;if(q.startsWith('https://')||q.startsWith('http://'))target=q;else if(q.includes('.')&&!q.includes(' '))target='https://'+q;else target='https://www.google.com/search?q='+encodeURIComponent(q);openTab(target,hostName(target))}
 function openTab(url,name){const id='tab'+nextId++;tabs.push({id,name,url,icon:favicon(url),domain:new URL(url).hostname});selectTab(id)}
