@@ -1,177 +1,65 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020916">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020711">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JARVIS">
-<title>J.A.R.V.I.S. Browser</title>
+<title>J.A.R.V.I.S. — Browser</title>
 <style>
-*{box-sizing:border-box}
-:root{--cyan:#00d9ff;--blue:#0879b5;--bg:#020916}
-body{margin:0;background:var(--bg);color:#d8f8ff;font-family:Arial,sans-serif;min-height:100dvh;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
-button{background:#071c30;border:1px solid #17638a;padding:10px 13px;cursor:pointer}
-button:active{background:#105071}
-header{padding:14px 18px;display:flex;align-items:center;gap:15px;border-bottom:1px solid #17638a;background:#030d1b}
-.brand{font-size:21px;letter-spacing:4px;color:#b9f5ff;text-shadow:0 0 12px var(--cyan);font-weight:bold}
-.header-right{margin-left:auto;text-align:right;color:#64cbe8;font-size:12px}
-.tabs{display:flex;gap:5px;padding:8px 12px;border-bottom:1px solid #155777}
-.tab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tab.active{border-color:var(--cyan);color:white;box-shadow:inset 0 -2px var(--cyan)}
-.toolbar{display:flex;gap:5px;padding:9px 12px}
-.toolbar input,.search input{background:#061629;border:1px solid #17658c;padding:12px;min-width:0;width:100%;outline:none}
-.toolbar button{padding:9px}
-.layout{display:grid;grid-template-columns:135px minmax(0,1fr) 145px;gap:12px;padding:15px;min-height:490px}
-.side,.right{border:1px solid #14618a;background:#041525;padding:12px;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%)}
-.side button,.right button{display:block;width:100%;margin:9px 0;text-align:left;font-size:12px}
-.side button.selected{border-color:var(--cyan);color:var(--cyan)}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-width:0}
-.reactor{width:min( min(39vw,230px),230px);aspect-ratio:1;border:2px solid #12c8f4;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 14px #00bfff, inset 0 0 22px #0877a8}
-.reactor:before,.reactor:after{content:"";position:absolute;border:1px solid #168bb8;border-radius:50%;inset:9%;box-shadow:0 0 12px #007ba8}
-.reactor:after{inset:20%;border-color:#3de5ff}
-.core{width:48%;height:48%;border-radius:50%;border:1px solid #51eaff;display:grid;place-items:center;background:radial-gradient(circle,#12577b,#031323 70%);box-shadow:0 0 28px #00cfff}
-.core span{font-size:25px;letter-spacing:3px;text-shadow:0 0 12px var(--cyan)}
-.search{width:100%;max-width:570px;display:flex;gap:7px}
-.search input{border-radius:3px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:570px}
-.action{padding:19px 8px;text-align:center;border:1px solid #1686b4;background:linear-gradient(145deg,#0a3653,#041426);box-shadow:inset 0 0 15px #064469}
-.action strong{display:block;font-size:22px;color:#66e8ff;margin-bottom:6px}
-.action small{color:#a1d9e9}
-.status{border-top:1px solid #17638a;padding:12px 15px;display:flex;justify-content:space-between;color:#64cbe8;font-size:11px}
-.controls{display:flex;justify-content:center;gap:8px;padding:8px;align-items:center}
-#message{text-align:center;color:#55dafa;font-size:12px;min-height:18px}
-@media(max-width:650px){
- header{padding:10px}
- .brand{font-size:17px}
- .layout{grid-template-columns:1fr;gap:10px;padding:10px;min-height:auto}
- .side{display:flex;overflow-x:auto;gap:5px;padding:5px;clip-path:none}
- .side button{width:auto;white-space:nowrap;margin:0}
- .right{display:none}
- .center{min-height:calc(100dvh - 280px);padding:12px 3px}
- .reactor{width:min(44vw,190px)}
- .actions{max-width:450px}
- .status{font-size:9px}
-}
-@media(min-width:651px){
- .layout{min-height:calc(100dvh - 205px)}
-}
+:root{--cyan:#00cfff;--cyan2:#008fc9;--ink:#020811;--panel:rgba(3,15,27,.84);--line:rgba(0,194,255,.58);--text:#dff8ff;--muted:#8eb9ca}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100dvh;overflow-x:hidden;background:radial-gradient(ellipse at 52% 53%,#08233a 0,#03101e 48%,#01050b 100%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 100%,rgba(0,145,210,.16),transparent 45%),linear-gradient(120deg,transparent 55%,rgba(0,160,230,.045) 55.2%,transparent 56%);z-index:0}
+button,input{font:inherit}button{color:inherit;cursor:pointer}.app{position:relative;z-index:1;min-height:100dvh;max-width:1800px;margin:auto;display:flex;flex-direction:column}
+.browser-head{padding:10px 18px 0;background:rgba(0,5,12,.78);border-bottom:1px solid #0878a4;box-shadow:0 4px 24px #00101b}
+.tabrow{height:42px;display:flex;align-items:stretch;gap:8px}.brand{display:flex;align-items:center;gap:10px;min-width:225px;padding:0 12px;color:#25d9ff;font-size:18px;font-weight:650;letter-spacing:.18em}.slashes{font-size:31px;line-height:1;font-weight:900;letter-spacing:-.18em;transform:skew(-22deg);margin-right:8px;color:#00cfff;text-shadow:0 0 16px #00bfff}
+.tabs{display:flex;gap:7px;align-items:stretch;flex:1;min-width:0}.tab{display:flex;align-items:center;gap:10px;min-width:0;padding:0 16px;border:1px solid #12658b;border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,rgba(8,37,58,.8),rgba(2,14,25,.8));font-size:13px;color:#c7e8f3}.tab.active{border-color:#00cfff;box-shadow:0 -3px 15px #00bfff22;color:white}.tab .close{margin-left:12px;color:#00cfff;font-size:19px}.tab-icon{font-size:18px}.newtab{width:46px;border:1px solid #087da8;border-radius:10px 10px 0 0;background:#031321;color:#00d9ff;font-size:26px}
+.weather{margin-left:auto;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #12658b;border-radius:12px 12px 0 0;background:#041321;white-space:nowrap}.weather-icon{font-size:24px;color:#00cfff}.weather strong{font-size:17px;font-weight:500}.weather small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.weather .time{border-left:1px solid #14607d;padding-left:16px;margin-left:5px;font-size:21px;color:#36ddff}
+.toolbar{height:58px;display:flex;align-items:center;gap:9px}.toolbtn{height:39px;min-width:42px;border:1px solid transparent;border-radius:8px;background:transparent;color:#00cfff;font-size:23px}.toolbtn:hover{background:#07304a;border-color:#087fa9}.address{height:42px;display:flex;align-items:center;gap:12px;flex:1;min-width:0;border:1px solid #087ba6;border-radius:12px;background:linear-gradient(90deg,#071a2b,#020b15);padding:0 16px;color:#00cfff;box-shadow:inset 0 0 12px #00aaff0b}.address input{width:100%;min-width:0;background:none;border:0;outline:0;color:#e7faff;font-size:14px}.address input::placeholder{color:#9bbbc9}
+.workspace{flex:1;min-height:500px;display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:20px;padding:18px 16px 14px;align-items:center}
+.side,.tabs-panel{border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:0 0 22px #00aaff13,inset 0 0 20px #00aaff08;backdrop-filter:blur(14px)}
+.side{padding:16px 10px;align-self:center}.logo-mark{width:84px;height:84px;margin:8px auto 22px;border:2px solid #00cfff;border-radius:50%;display:grid;place-items:center;color:#00d9ff;font-size:35px;font-weight:300;letter-spacing:-.08em;box-shadow:0 0 16px #00bfff45,inset 0 0 18px #00bfff20;position:relative}.logo-mark:before{content:"";position:absolute;inset:-7px;border:1px solid #00a9dc66;border-radius:50%}.nav{display:flex;flex-direction:column;gap:5px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;color:#b5d6e3;font-size:13px}.nav button .ico{width:20px;text-align:center;color:#00cfff;font-size:18px}.nav button.active,.nav button:hover{border-color:#00bce9;background:linear-gradient(90deg,#06334d,#061a2a);box-shadow:0 0 12px #00bfff25;color:white}.side-note{margin:20px 8px 2px;padding-top:14px;border-top:1px solid #13506a;color:#4f8298;font-size:9px;letter-spacing:.15em;line-height:1.7}
+.center{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 0}.wordmark{font-size:clamp(30px,5vw,58px);font-weight:300;letter-spacing:.22em;color:#20d8ff;text-shadow:0 0 20px #00aaff66;margin:8px 0 4px}.wordline{width:min(360px,70%);height:2px;background:linear-gradient(90deg,transparent,#00d9ff,transparent);box-shadow:0 0 12px #00bfff;margin:7px 0 58px}
+.searchbox{width:min(100%,850px);height:66px;display:flex;align-items:center;gap:16px;padding:0 22px;border:1px solid #00cfff;border-radius:15px;background:linear-gradient(100deg,rgba(3,21,35,.94),rgba(1,10,19,.92));box-shadow:0 0 18px #00bfff1d,inset 0 0 15px #00bfff0b;text-align:left}.searchbox .magnify{font-size:30px;color:#00d9ff}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:17px}.searchbox input::placeholder{color:#a9c7d5}.searchbox .caret{height:32px;width:3px;background:#00d9ff;box-shadow:0 0 12px #00d9ff}
+.shortcuts{display:flex;gap:18px;margin-top:30px;width:min(100%,780px)}.shortcut{flex:1;min-height:94px;display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid #00bde9;border-radius:14px;background:linear-gradient(135deg,rgba(5,29,47,.95),rgba(1,12,22,.96));box-shadow:0 0 16px #00bfff13;color:#e5faff;text-align:left;transition:.2s}.shortcut:hover{box-shadow:0 0 24px #00bfff45;transform:translateY(-2px)}.shortcut .symbol{font-size:34px;color:#00d9ff}.shortcut .g{font-size:43px;font-weight:700;background:conic-gradient(#4285f4 0 25%,#34a853 25% 45%,#fbbc05 45% 68%,#ea4335 68% 83%,#4285f4 83%);color:transparent;background-clip:text}.shortcut strong{display:block;font-size:19px;font-weight:500}.shortcut small{display:block;margin-top:5px;color:#8fb7c8;font-size:11px}
+.tabs-panel{padding:14px 12px;align-self:center}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:3px 7px 13px;border-bottom:1px solid #13506a;font-size:16px}.panel-head span:last-child{color:#00cfff;letter-spacing:.3em}.tabcard{display:flex;align-items:center;gap:12px;margin-top:9px;padding:13px 11px;border:1px solid #10516d;border-radius:11px;background:#041421;color:#d8f3fc}.tabcard.current{border-color:#00cfff;box-shadow:0 0 13px #00bfff25;background:#062238}.tabbadge{width:43px;height:43px;display:grid;place-items:center;flex:none;border:1px solid #00bce8;border-radius:50%;color:#00d9ff;font-size:18px}.tabcard strong{display:block;font-size:13px;font-weight:500}.tabcard small{display:block;margin-top:4px;color:#8bb5c7;font-size:11px}.tabcard.youtube .tabbadge{border:0;border-radius:10px;background:#e21c24;color:white}.tabcard.github .tabbadge{background:#dceaf0;color:#101c25;border:0}.tabcard.add{justify-content:center;color:#00d9ff;font-size:13px;cursor:pointer}
+.bottom{margin:0 16px 12px;min-height:54px;display:flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid #087ba6;border-radius:12px;background:rgba(2,13,24,.92);box-shadow:0 0 18px #00bfff12}.bottom label{font-size:11px;color:#9fc6d4}.bottom button{border:1px solid #126487;border-radius:9px;background:#061a2a;padding:8px 13px;color:#b9dce9;font-size:11px}.bottom button.selected{border-color:#00cfff;color:#fff;box-shadow:0 0 12px #00bfff44}.sep{height:26px;width:1px;background:#13708e;margin:0 10px}.zoom{display:flex;align-items:center;gap:0;border:1px solid #126487;border-radius:9px;overflow:hidden}.zoom span{padding:8px 14px;font-size:12px}.zoom button{border:0;border-left:1px solid #126487;border-radius:0;padding:8px 12px;color:#00d9ff}.ready{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid #126487;border-radius:9px;padding:9px 13px;font-size:11px;color:#b8dce8}.green{width:9px;height:9px;border-radius:50%;background:#00e98a;box-shadow:0 0 12px #00e98a}
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);padding:10px 15px;border:1px solid #087da8;border-radius:9px;background:#061a2a;color:#dff8ff;font-size:12px;display:none;z-index:20}.toast.show{display:block}
+@media(max-width:1050px){.workspace{grid-template-columns:170px minmax(0,1fr);}.tabs-panel{display:none}.brand{min-width:185px}.weather{padding:0 10px}.weather .time{font-size:16px}}
+@media(max-width:680px){.browser-head{padding:7px 9px 0}.tabrow{height:36px;gap:5px}.brand{min-width:auto;padding:0 6px;font-size:13px;letter-spacing:.1em}.slashes{font-size:24px;margin-right:5px}.tab{padding:0 9px;font-size:11px;gap:6px}.tab .close{margin-left:3px}.tab:nth-child(n+3){display:none}.newtab{width:34px;font-size:20px}.weather{display:none}.toolbar{height:50px;gap:3px}.toolbtn{min-width:33px;font-size:20px}.address{height:37px;padding:0 9px;gap:7px}.address input{font-size:12px}.workspace{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:12px 10px 10px;min-height:0}.side{order:0;padding:7px;border-radius:11px}.logo-mark{display:none}.nav{flex-direction:row;overflow-x:auto;gap:3px}.nav button{width:auto;flex:0 0 auto;padding:9px 10px;font-size:10px;gap:6px}.nav button .ico{font-size:14px;width:auto}.side-note{display:none}.center{order:1;padding:18px 3px 25px}.wordmark{font-size:clamp(27px,8vw,40px);letter-spacing:.14em}.wordline{margin-bottom:38px}.searchbox{height:56px;padding:0 13px;gap:10px}.searchbox .magnify{font-size:24px}.searchbox input{font-size:14px}.shortcuts{gap:9px;margin-top:18px}.shortcut{min-height:76px;gap:8px;border-radius:11px}.shortcut .symbol{font-size:25px}.shortcut .g{font-size:33px}.shortcut strong{font-size:14px}.shortcut small{font-size:9px}.bottom{margin:0 10px 10px;gap:6px;padding:7px 8px;flex-wrap:wrap}.bottom label{font-size:9px}.bottom button{padding:7px 8px;font-size:9px}.sep{margin:0 3px;height:22px}.zoom span{padding:7px 8px;font-size:10px}.zoom button{padding:7px 8px}.ready{padding:7px 8px;font-size:9px;gap:6px}.ready .green{width:7px;height:7px}}
+@media(max-width:380px){.nav button{padding:8px 7px}.nav button .ico{display:none}.bottom{font-size:8px}.bottom label{display:none}.ready{margin-left:auto}.shortcut small{display:none}}
 </style>
 </head>
-<body>
-<header>
-<div class="brand">J.A.R.V.I.S.</div>
-<div class="header-right">SYSTEM ONLINE<br><span id="clock">--:--</span></div>
+<body><div class="app">
+<header class="browser-head">
+<div class="tabrow">
+<div class="brand"><span class="slashes">╱╱</span>J.A.R.V.I.S.</div>
+<div class="tabs"><div class="tab active"><span class="tab-icon">⌂</span>Home <span class="close">×</span></div><div class="tab"><span class="tab-icon">▶</span>YouTube <span class="close">×</span></div><div class="tab"><span class="tab-icon">◉</span>GitHub <span class="close">×</span></div></div>
+<button class="newtab" id="newTab" aria-label="New tab">+</button>
+<div class="weather"><span class="weather-icon">☂</span><div><strong>42°F</strong><small>Light Rain</small></div><div class="time"><span id="clock">--:--</span><small id="date">--</small></div></div>
+</div>
+<div class="toolbar"><button class="toolbtn" id="back" aria-label="Back">‹</button><button class="toolbtn" id="forward" aria-label="Forward">›</button><button class="toolbtn" id="reload" aria-label="Reload">⟳</button><div class="address"><span>▣</span><input id="url" placeholder="Search or enter address..." aria-label="Address or search"></div><button class="toolbtn" id="mic" aria-label="Voice search">♩</button><button class="toolbtn" id="logoTop" aria-label="JARVIS logo">ⓙ</button><button class="toolbtn" id="menu" aria-label="Menu">☰</button></div>
 </header>
-
-<div class="tabs" id="tabs"></div>
-
-<div class="toolbar">
-<button onclick="history.back()">‹</button>
-<button onclick="history.forward()">›</button>
-<button onclick="location.reload()">↻</button>
-<input id="address" placeholder="Search or enter address">
-<button onclick="goAddress()">GO</button>
-<button onclick="bookmark()">☆</button>
-<button onclick="togglePanel()">☰</button>
+<div class="workspace">
+<aside class="side"><div class="logo-mark">JA</div><nav class="nav"><button class="active" data-nav="Home"><span class="ico">⌂</span>Home</button><button data-nav="Bookmarks"><span class="ico">★</span>Bookmarks</button><button data-nav="History"><span class="ico">◷</span>History</button><button data-nav="Downloads"><span class="ico">⇩</span>Downloads</button><button data-nav="Tabs"><span class="ico">▣</span>Tabs (3)</button><button data-nav="Settings"><span class="ico">⚙</span>Settings</button></nav><div class="side-note">J.A.R.V.I.S. // PERSONAL BROWSER</div></aside>
+<main class="center"><h1 class="wordmark">J.A.R.V.I.S.</h1><div class="wordline"></div><form class="searchbox" id="searchForm"><span class="magnify">⌕</span><input id="search" placeholder="Search Jarvis..." autocomplete="off" aria-label="Search Jarvis"><span class="caret"></span></form><div class="shortcuts"><button class="shortcut" id="ai"><span class="symbol">▦</span><span><strong>AI</strong><small>Chat · Research · More</small></span></button><button class="shortcut" id="google"><span class="g">G</span><span><strong>Google</strong><small>Search the Web</small></span></button></div></main>
+<aside class="tabs-panel"><div class="panel-head"><span>Tabs</span><span>−　×</span></div><div class="tabcard current"><div class="tabbadge">JA</div><div><strong>Home</strong><small>This Page</small></div></div><div class="tabcard youtube"><div class="tabbadge">▶</div><div><strong>YouTube</strong><small>YouTube</small></div></div><div class="tabcard github"><div class="tabbadge">◉</div><div><strong>GitHub</strong><small>GitHub</small></div></div><div class="tabcard add" id="addTab">＋　New Tab</div></aside>
 </div>
-
-<div class="layout">
-<nav class="side" id="navigation">
-<button class="selected" onclick="navigate('Home',this)">⌂ Home</button>
-<button onclick="navigate('Bookmarks',this)">☆ Bookmarks</button>
-<button onclick="navigate('History',this)">◷ History</button>
-<button onclick="navigate('Downloads',this)">↓ Downloads</button>
-<button onclick="navigate('Tabs',this)">▤ Tabs</button>
-<button onclick="navigate('Settings',this)">⚙ Settings</button>
-</nav>
-
-<main class="center">
-<div class="reactor">
-<div class="core"><span>J.A.</span></div>
-</div>
-<div class="search">
-<input id="query" placeholder="⌕  Search Jarvis..." onkeydown="if(event.key==='Enter')aiSearch()">
-</div>
-<div class="actions">
-<button class="action" onclick="aiSearch()">
-<strong>AI</strong><small>Chat · Research · More</small>
-</button>
-<button class="action" onclick="googleSearch()">
-<strong>Google</strong><small>Search the Web</small>
-</button>
-</div>
-<div id="message">JARVIS BROWSER · READY</div>
-</main>
-
-<aside class="right" id="rightPanel">
-<strong>TABS</strong>
-<div id="tabList"></div>
-<button onclick="newTab()">＋ New Tab</button>
-</aside>
-</div>
-
-<div class="controls">
-<button onclick="setView('Floating')">Floating</button>
-<button onclick="setView('Workspace')">Workspace</button>
-<button onclick="zoom(-10)">−</button>
-<span id="zoom">100%</span>
-<button onclick="zoom(10)">＋</button>
-</div>
-
-<footer class="status">
-<span>● JARVIS BROWSER</span>
-<span id="view">FLOATING · READY</span>
-</footer>
-
+<footer class="bottom"><label>Tab View:</label><button class="selected" id="floating">Floating</button><button id="workspace">Workspace</button><span class="sep"></span><label>Zoom:</label><div class="zoom"><span id="zoomValue">100%</span><button id="zoomOut">−</button><button id="zoomIn">＋</button></div><div class="ready"><i class="green"></i>Jarvis Browser · Ready</div></footer>
+</div><div class="toast" id="toast" role="status"></div>
 <script>
-let tabs=['Home','YouTube','GitHub'],active=0,scale=100;
-function message(t){document.getElementById('message').textContent=t}
-function render(){
- document.getElementById('tabs').innerHTML=tabs.map((t,i)=>
- `<button class="tab ${i===active?'active':''}" onclick="switchTab(${i})">${t} ×</button>`).join('')+
- `<button onclick="newTab()">＋</button>`;
- document.getElementById('tabList').innerHTML=tabs.map((t,i)=>
- `<button onclick="switchTab(${i})">${t} ${i===active?'●':''}</button>`).join('');
-}
-function switchTab(i){active=i;render();message('ACTIVE TAB / '+tabs[i].toUpperCase())}
-function newTab(){tabs.push('New Tab '+(tabs.length+1));active=tabs.length-1;render();message('NEW TAB CREATED')}
-function navigate(name,el){
- document.querySelectorAll('.side button').forEach(b=>b.classList.remove('selected'));
- el.classList.add('selected');message(name.toUpperCase()+' OPENED');
-}
-function aiSearch(){
- let q=document.getElementById('query').value.trim();
- if(!q)return message('ENTER A SEARCH FIRST');
- window.open('https://chatgpt.com/?q='+encodeURIComponent(q),'_blank');
-}
-function googleSearch(){
- let q=document.getElementById('query').value.trim();
- window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
-}
-function goAddress(){
- let v=document.getElementById('address').value.trim();
- if(!v)return;
- let target=/^https?:\/\//i.test(v)?v:'https://'+v;
- window.open(target,'_blank');
-}
-function bookmark(){
- let v=document.getElementById('address').value||tabs[active];
- let list=JSON.parse(localStorage.getItem('jarvisBookmarks')||'[]');
- list.push(v);localStorage.setItem('jarvisBookmarks',JSON.stringify(list));
- message('BOOKMARK SAVED');
-}
-function togglePanel(){
- let p=document.getElementById('rightPanel');
- p.style.display=p.style.display==='none'?'':'none';
-}
-function zoom(n){scale=Math.max(70,Math.min(130,scale+n));document.getElementById('zoom').textContent=scale+'%';document.querySelector('.layout').style.zoom=scale/100}
-function setView(v){document.getElementById('view').textContent=v.toUpperCase()+' VIEW';message(v.toUpperCase()+' VIEW SELECTED')}
-function clock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
-render();clock();setInterval(clock,1000);
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s);let zoom=100,toastTimer;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2300)}
+function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'})}updateClock();setInterval(updateClock,30000);
+function search(q){q=q.trim();if(!q)return;const url=/^https?:\/\//i.test(q)?q:/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)?'https://'+q:'https://www.google.com/search?q='+encodeURIComponent(q);window.open(url,'_blank','noopener')}
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();search($('#search').value)});
+$('#url').addEventListener('keydown',e=>{if(e.key==='Enter'){search(e.target.value);e.target.blur()}});
+$('#google').onclick=()=>search($('#search').value||'Google');$('#ai').onclick=()=>toast('AI connection is not configured yet.');$('#newTab').onclick=$('#addTab').onclick=()=>{window.open('about:blank','_blank');toast('New browser tab requested.')};
+$('#reload').onclick=()=>location.reload();$('#back').onclick=()=>history.back();$('#forward').onclick=()=>history.forward();$('#logoTop').onclick=()=>toast('J.A.R.V.I.S. core · Interface ready');$('#menu').onclick=()=>toast('Browser menu · More features coming soon.');
+$('#mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Voice search is not supported in this browser.');return}const r=new R();r.lang='en-US';r.onresult=e=>{const q=e.results[0][0].transcript;$('#search').value=q;search(q)};r.onerror=()=>toast('Microphone unavailable. Check browser permissions.');try{r.start();toast('Listening…')}catch(e){toast('Voice input unavailable.')}};
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.nav!=='Home')toast(b.dataset.nav+' panel is not connected yet.')});
+$('#zoomOut').onclick=()=>{zoom=Math.max(70,zoom-10);$('#zoomValue').textContent=zoom+'%';document.querySelector('.center').style.transform='scale('+zoom/100+')'};$('#zoomIn').onclick=()=>{zoom=Math.min(130,zoom+10);$('#zoomValue').textContent=zoom+'%';document.querySelector('.center').style.transform='scale('+zoom/100+')'};
+$('#floating').onclick=()=>{ $('#floating').classList.add('selected');$('#workspace').classList.remove('selected');toast('Floating tab view selected.')};$('#workspace').onclick=()=>{$('#workspace').classList.add('selected');$('#floating').classList.remove('selected');toast('Workspace view selected.')};
+</script></body></html>
