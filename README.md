@@ -1,20 +1,20 @@
 # JARVIS AI backend
 
-This repository's GitHub Pages site is static. The AI endpoint runs separately as a Cloudflare Worker using the Workers AI binding.
+The GitHub Pages website is static. AI runs in a separate Cloudflare Worker using the Workers AI binding.
 
-## Deploy
+## Deploy the AI
 
-1. Create a Cloudflare account with a parent/guardian if account or billing setup is required.
-2. Open Workers & Pages and create a Worker named `jarvis-ai-api`.
-3. Deploy the contents of `worker.js` as the Worker code.
-4. In the Worker settings, add the Workers AI binding named `AI`.
-5. Deploy. Test `https://YOUR-WORKER.workers.dev/health`.
-6. Open the JARVIS website, tap the AI tile, enter the Worker URL (without a trailing slash), and save it.
+1. Have a parent/guardian help with the Cloudflare account and any billing settings.
+2. In Cloudflare, create a Worker named `jarvis-ai-api`.
+3. Deploy the code in `worker.js`.
+4. Add a Workers AI binding named `AI` in the Worker settings, or deploy using the included `wrangler.toml`.
+5. In Worker settings, add a secret named `JARVIS_ACCESS_KEY`. Use a unique random passphrase at least 20 characters long. Do not put this secret in GitHub.
+6. Deploy/redeploy the Worker.
+7. Test `https://YOUR-WORKER.workers.dev/health`.
+8. Open JARVIS, tap AI, enter the Worker URL and the same private access key, then Save.
 
-The Worker uses `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Cloudflare documents this model and its Workers AI binding. Usage limits and any charges depend on the Cloudflare account and current pricing; check before enabling billing.
+The model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Cloudflare lists it in its Workers AI model catalogue and documents the AI binding. Usage limits and possible charges depend on the Cloudflare account and current pricing. Check with a parent/guardian before enabling billing.
 
-## Security
+## Current prototype limitations
 
-- The Cloudflare AI binding keeps provider credentials out of the public website.
-- The Worker only accepts requests from the configured GitHub Pages origin.
-- This starter endpoint has basic input limits, but does not yet include user authentication, per-user quotas, durable chat storage, or subscription entitlement checks. Do not expose it publicly as a production service until those are added.
+This provides a real model-backed chat endpoint after deployment. It does not yet include user accounts, durable chat storage, per-user quotas, payments, or subscription entitlement enforcement. The access key is a basic single-owner gate, not production-grade user authentication. Do not share it.
