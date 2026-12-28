@@ -1,0 +1,6 @@
+name = "jarvis-ai-api"
+main = "worker.js"
+compatibility_date = "2026-12-28"
+
+[ai]
+binding = "AI"
