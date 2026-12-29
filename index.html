@@ -49,7 +49,7 @@ button{background:transparent;border:0}
 </head>
 <body><div class="app">
 <header class="top">
-<div class="tabrow"><div class="brand"><span class="brand-mark"></span><span>J.A.R.V.I.S.</span></div><div class="tabs" id="tabs"></div><button class="newtab" id="newTab" aria-label="New tab">+</button>
+<div class="tabrow"><div class="brand"><span class="brand-mark"></span><span>NOVA</span></div><div class="tabs" id="tabs"></div><button class="newtab" id="newTab" aria-label="New tab">+</button>
 <div class="status-top"><div class="weather"><span class="rain">☂</span><div><strong>Weather</strong><small>Not connected</small></div></div><div class="clock"><strong id="clock">--:--</strong><small id="date">--</small></div></div></div>
 <div class="toolbar"><button class="toolbtn" id="back" aria-label="Back">←</button><button class="toolbtn" id="forward" aria-label="Forward">→</button><button class="toolbtn" id="reload" aria-label="Reload">⟳</button><div class="address"><span class="lock">▣</span><input id="url" placeholder="Search or enter address..." aria-label="Address or search"></div><button class="toolbtn" id="mic" aria-label="Voice search">♩</button><button class="userbtn" id="homeButton" aria-label="NOVA home">N</button><button class="toolbtn" id="menu">☰</button></div>
 </header>
@@ -68,10 +68,10 @@ button{background:transparent;border:0}
 <aside class="tabs-panel"><div class="panel-head"><span>Tabs</span><button id="collapseTabs" aria-label="Hide tabs">−</button><button id="closePanel" aria-label="Close panel">×</button></div><div class="tablist" id="tabList"></div><button class="panel-new" id="panelNew">＋ &nbsp; New Tab</button></aside>
 <section class="page-view" id="pageView"><div class="page-actions"><span id="pageTitle">Website</span><a class="open-external" id="openExternal" target="_blank" rel="noopener">Open in browser ↗</a></div><iframe class="page-frame" id="pageFrame" title="Website preview" referrerpolicy="no-referrer"></iframe></section>
 </div>
-<footer class="bottom"><span>Tab View:</span><button class="mode active">Floating</button><button class="mode">Workspace</button><span class="divider"></span><span>Zoom:</span><button class="mode" id="zoomOut">−</button><span id="zoomValue">100%</span><button class="mode" id="zoomIn">＋</button><div class="ready"><span class="dot"></span><span class="ready-text">Jarvis Browser • Ready</span></div></footer>
+<footer class="bottom"><span>Tab View:</span><button class="mode active">Floating</button><button class="mode">Workspace</button><span class="divider"></span><span>Zoom:</span><button class="mode" id="zoomOut">−</button><span id="zoomValue">100%</span><button class="mode" id="zoomIn">＋</button><div class="ready"><span class="dot"></span><span class="ready-text">NOVA • Ready</span></div></footer>
 </div>
 <div class="command-modal" id="commandModal" aria-hidden="true"><section class="command-window" role="dialog" aria-modal="true" aria-label="NOVA command centre">
-<div class="command-head"><h2 id="commandTitle">J.A.R.V.I.S. // COMMAND CENTRE</h2><button id="commandClose" aria-label="Close">×</button></div>
+<div class="command-head"><h2 id="commandTitle">NOVA // COMMAND CENTRE</h2><button id="commandClose" aria-label="Close">×</button></div>
 <div id="commandContent"></div></section></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="ai-modal" id="aiModal" aria-hidden="true"><section class="ai-window" role="dialog" aria-modal="true" aria-label="NOVA AI chat">
@@ -115,10 +115,10 @@ function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString(
 function setZoom(){const target=active==='home'?$('#homePage'):$('#pageView');target.style.transform='scale('+zoom/100+')';target.style.transformOrigin='top center';$('#zoomValue').textContent=zoom+'%'}$('#zoomIn').onclick=()=>{zoom=Math.min(125,zoom+5);setZoom()};$('#zoomOut').onclick=()=>{zoom=Math.max(75,zoom-5);setZoom()};
 renderTabs();
 
-/* Persistent JARVIS features: local tasks, notes, bookmarks, history, schedule and voice */
+/* Persistent NOVA features: local tasks, notes, bookmarks, history, schedule and voice */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('jarvis-'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('jarvis-'+k,JSON.stringify(v))}};
 let commandPage='';let currentSpeech=null;
-function showCommand(page){commandPage=page;$('#commandTitle').textContent='J.A.R.V.I.S. // '+page.toUpperCase();$('#commandModal').classList.add('open');$('#commandModal').setAttribute('aria-hidden','false');renderCommand()}
+function showCommand(page){commandPage=page;$('#commandTitle').textContent='NOVA // '+page.toUpperCase();$('#commandModal').classList.add('open');$('#commandModal').setAttribute('aria-hidden','false');renderCommand()}
 function hideCommand(){$('#commandModal').classList.remove('open');$('#commandModal').setAttribute('aria-hidden','true')}
 $('#commandClose').onclick=hideCommand;$('#commandModal').addEventListener('click',e=>{if(e.target.id==='commandModal')hideCommand()});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -142,7 +142,7 @@ function renderCommand(){
  }else if(commandPage==='Voice'){
   out=card('VOICE INTERFACE','<p class="command-muted">Speech recognition and spoken replies use browser-supported Web Speech APIs. Availability varies by browser and device.</p><button class="command-action" id="voiceListen">Start voice search</button><button class="command-action" id="voiceSpeak">Speak a test phrase</button><button class="command-action" id="voiceStop">Stop speech</button>');
  }else if(commandPage==='AI Models'){
-  out='<div class="command-grid">'+card('ACTIVE AI ENGINE','<p><strong>Cloudflare Workers AI</strong></p><p class="command-muted">The connected backend currently runs Llama 3.3 70B. This is the only provider wired into this build.</p><button class="command-action" id="openAIFromModels">Open NOVA AI</button>')+card('MODEL ROADMAP','<p class="command-muted">OpenAI, Gemini, Claude and Grok are listed as planned integrations. They require provider accounts, API credentials and backend routing; they are not active merely by selecting a name.</p>')+'</div>';
+  out='<div class="command-grid">'+card('ACTIVE AI ENGINE','<p><strong>Cloudflare Workers AI</strong></p><p class="command-muted">The Worker contains routing for Cloudflare AI, OpenAI, Gemini, Claude and Grok. A provider is usable only when its server-side credentials or AI binding are configured.</p><button class="command-action" id="openAIFromModels">Open NOVA AI</button>')+card('PROVIDER AVAILABILITY','<p class="command-muted">Provider routing is implemented in the Worker. The AI panel checks which providers are configured; selecting a provider does not create an account or supply credentials.</p>')+'</div>';
  }else if(commandPage==='Settings'){
   out='<div class="command-grid">'+card('SEARCH ENGINE','<select id="searchEngine"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select><button class="command-action" id="saveSearchEngine">Save search engine</button>')+card('BROWSER PREFERENCES','<button class="command-action" id="clearLocalHistory">Clear history</button><button class="command-action" id="clearTasks">Clear completed tasks</button><p class="command-muted">Bookmarks, tasks and notes are stored locally in this browser. Clearing website data may remove them.</p>')+card('AI CONNECTION','<p class="command-muted">Configure the secure Worker endpoint and private access key inside the AI panel. Do not share the key or place provider secrets in public source code.</p><button class="command-action" id="openAISettings">Open AI panel</button>')+card('INTEGRATION STATUS','<p class="command-muted">iPhone Action Button and Shortcuts need a separate iOS Shortcut. This web app cannot directly control other apps, read your screen, or install software.</p>')+'</div>';
  }else if(commandPage==='Downloads'){
