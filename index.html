@@ -29,6 +29,16 @@ button{background:transparent;border:0}
 
 .ai-modal{position:fixed;z-index:40;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px}.ai-modal.open{display:flex}.ai-window{width:min(760px,100%);height:min(82dvh,760px);display:flex;flex-direction:column;border:1px solid var(--cyan);border-radius:18px;background:linear-gradient(160deg,#061b2b,#020811 65%);box-shadow:0 0 24px #00cfff44,0 0 70px #007bff22;overflow:hidden}.ai-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #087da3}.ai-head strong{color:var(--cyan);letter-spacing:.14em}.ai-head button{font-size:24px;color:var(--cyan)}.ai-settings{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #087da355}.ai-settings input{flex:1;min-width:0;background:#020b14;border:1px solid #07516f;border-radius:8px;padding:9px;color:white;font-size:12px}.ai-settings button,.ai-send{border:1px solid var(--cyan);border-radius:8px;padding:8px 12px;color:var(--cyan)}.ai-messages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px}.ai-msg{max-width:88%;padding:11px 13px;border:1px solid #07516f;border-radius:12px;background:#031522;color:#e6f5ff;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.ai-msg.user{align-self:flex-end;border-color:#0789b0;background:#06304a}.ai-msg.assistant{align-self:flex-start}.ai-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #087da3}.ai-compose textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:110px;background:#020b14;border:1px solid #07516f;border-radius:9px;padding:12px;color:white;outline:none}.ai-send:disabled{opacity:.45}.ai-note{padding:0 14px 9px;color:#8faebf;font-size:11px}.ai-status{font-size:12px;color:#a9c4d5;padding:5px 14px}
 @media(max-width:600px){.ai-modal{padding:6px}.ai-window{height:94dvh;border-radius:13px}.ai-msg{max-width:95%}.ai-settings{flex-wrap:wrap}.ai-settings input{flex-basis:100%}}
+
+/* JARVIS command centre */
+.command-modal{position:fixed;z-index:35;inset:0;display:none;align-items:center;justify-content:center;padding:14px;background:#000b}
+.command-modal.open{display:flex}.command-window{width:min(900px,100%);max-height:88dvh;overflow:auto;border:1px solid var(--cyan);border-radius:18px;background:linear-gradient(155deg,#082238,#020811 70%);box-shadow:0 0 30px #00cfff35;padding:18px}
+.command-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #087da3;padding-bottom:12px;margin-bottom:15px}
+.command-head h2{font-size:17px;letter-spacing:.14em;color:var(--cyan);font-weight:500;margin:0}.command-head button{font-size:24px;color:var(--cyan)}
+.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command-card{border:1px solid #07516f;border-radius:13px;padding:13px;background:#031321}.command-card h3{margin:0 0 10px;font-size:14px;color:var(--cyan);font-weight:500;letter-spacing:.06em}
+.command-card input,.command-card textarea,.command-card select{width:100%;background:#020b14;border:1px solid #07516f;border-radius:8px;padding:10px;color:#e7f6ff;margin:4px 0;min-width:0}.command-card textarea{min-height:90px;resize:vertical}
+.command-action{border:1px solid var(--cyan);border-radius:8px;padding:9px 12px;color:var(--cyan);margin:4px 5px 4px 0}.command-list{display:flex;flex-direction:column;gap:7px}.command-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #07516f;border-radius:9px;padding:9px;background:#020d18;font-size:13px}.command-item small{display:block;color:#9bb8ca;margin-top:3px}.command-item button{color:var(--cyan);padding:4px 7px}.command-muted{color:#9bb8ca;font-size:12px;line-height:1.5}
+@media(max-width:600px){.command-modal{padding:5px}.command-window{max-height:95dvh;padding:12px}.command-grid{grid-template-columns:1fr}.command-head h2{font-size:14px}}
 </style>
 </head>
 <body><div class="app">
@@ -53,7 +63,11 @@ button{background:transparent;border:0}
 <section class="page-view" id="pageView"><div class="page-actions"><span id="pageTitle">Website</span><a class="open-external" id="openExternal" target="_blank" rel="noopener">Open in browser ↗</a></div><iframe class="page-frame" id="pageFrame" title="Website preview" referrerpolicy="no-referrer"></iframe></section>
 </div>
 <footer class="bottom"><span>Tab View:</span><button class="mode active">Floating</button><button class="mode">Workspace</button><span class="divider"></span><span>Zoom:</span><button class="mode" id="zoomOut">−</button><span id="zoomValue">100%</span><button class="mode" id="zoomIn">＋</button><div class="ready"><span class="dot"></span><span class="ready-text">Jarvis Browser • Ready</span></div></footer>
-</div><div class="toast" id="toast" role="status"></div>
+</div>
+<div class="command-modal" id="commandModal" aria-hidden="true"><section class="command-window" role="dialog" aria-modal="true" aria-label="JARVIS command centre">
+<div class="command-head"><h2 id="commandTitle">J.A.R.V.I.S. // COMMAND CENTRE</h2><button id="commandClose" aria-label="Close">×</button></div>
+<div id="commandContent"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="ai-modal" id="aiModal" aria-hidden="true"><section class="ai-window" role="dialog" aria-modal="true" aria-label="JARVIS AI chat">
 <div class="ai-head"><strong>J.A.R.V.I.S. // INTELLIGENCE</strong><button id="aiClose" aria-label="Close AI">×</button></div>
 <div class="ai-settings"><input id="aiEndpoint" type="url" placeholder="Worker URL (https://...workers.dev)"><input id="aiKey" type="password" placeholder="Private access key"><button id="saveEndpoint">Save</button></div>
@@ -92,4 +106,73 @@ $('#mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechReco
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'})}tick();setInterval(tick,1000);
 function setZoom(){const target=active==='home'?$('#homePage'):$('#pageView');target.style.transform='scale('+zoom/100+')';target.style.transformOrigin='top center';$('#zoomValue').textContent=zoom+'%'}$('#zoomIn').onclick=()=>{zoom=Math.min(125,zoom+5);setZoom()};$('#zoomOut').onclick=()=>{zoom=Math.max(75,zoom-5);setZoom()};
 renderTabs();
+
+/* Persistent JARVIS features: local tasks, notes, bookmarks, history, schedule and voice */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('jarvis-'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('jarvis-'+k,JSON.stringify(v))}};
+let commandPage='';let currentSpeech=null;
+function showCommand(page){commandPage=page;$('#commandTitle').textContent='J.A.R.V.I.S. // '+page.toUpperCase();$('#commandModal').classList.add('open');$('#commandModal').setAttribute('aria-hidden','false');renderCommand()}
+function hideCommand(){$('#commandModal').classList.remove('open');$('#commandModal').setAttribute('aria-hidden','true')}
+$('#commandClose').onclick=hideCommand;$('#commandModal').addEventListener('click',e=>{if(e.target.id==='commandModal')hideCommand()});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(title,body){return '<section class="command-card"><h3>'+title+'</h3>'+body+'</section>'}
+function renderCommand(){
+ const root=$('#commandContent');let out='';
+ if(commandPage==='Tasks'){
+  const tasks=store.get('tasks',[]);
+  out='<div class="command-grid">'+card('ADD TASK','<input id="taskText" placeholder="What needs doing?"><input id="taskDue" placeholder="Due date or time (optional)"><button class="command-action" id="addTask">Add task</button>')+card('YOUR TASKS','<div class="command-list">'+(tasks.length?tasks.map((t,i)=>'<div class="command-item"><label><input type="checkbox" data-taskdone="'+i+'" '+(t.done?'checked':'')+'> '+esc(t.text)+'<small>'+esc(t.due||'No due date')+'</small></label><button data-taskdel="'+i+'">Delete</button></div>').join(''):'<p class="command-muted">No tasks yet.</p>')+'</div>')+'</div>';
+ }else if(commandPage==='Notes'){
+  out=card('QUICK NOTES','<textarea id="noteText" placeholder="Write a note...">'+esc(store.get('note',''))+'</textarea><button class="command-action" id="saveNote">Save note</button><span class="command-muted">Stored on this device only.</span>');
+ }else if(commandPage==='Bookmarks'){
+  const b=store.get('bookmarks',[]);
+  out=card('SAVED PAGES','<div class="command-list">'+(b.length?b.map((x,i)=>'<div class="command-item"><span>'+esc(x.name)+'<small>'+esc(x.url)+'</small></span><span><button data-openmark="'+i+'">Open</button><button data-delmark="'+i+'">×</button></span></div>').join(''):'<p class="command-muted">No bookmarks saved. Use the ☆ button while browsing.</p>')+'</div>');
+ }else if(commandPage==='History'){
+  const a=store.get('history',[]).slice().reverse();
+  out=card('RECENTLY VISITED','<div class="command-list">'+(a.length?a.slice(0,40).map(x=>'<div class="command-item"><span>'+esc(x.name)+'<small>'+esc(x.url)+' · '+esc(x.when)+'</small></span><button data-openhist="'+esc(x.url)+'">Open</button></div>').join(''):'<p class="command-muted">Browsing history will appear here.</p>')+'</div><button class="command-action" id="clearHistory">Clear history</button>');
+ }else if(commandPage==='Schedule'){
+  const s=store.get('schedule',[['6:05 AM','Morning routine'],['6:35 AM','Breakfast'],['7:20 AM','School'],['3:00 PM','Snack'],['4:10 PM','Spelling practice'],['6:20 PM','Dinner'],['10:00 PM','Wind down / sleep']]);
+  out=card('DAILY SCHEDULE','<div class="command-list">'+s.map(x=>'<div class="command-item"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('')+'</div><p class="command-muted">Starter schedule. Edit the entries in Settings when schedule editing is enabled.</p>');
+ }else if(commandPage==='Voice'){
+  out=card('VOICE INTERFACE','<p class="command-muted">Speech recognition and spoken replies use browser-supported Web Speech APIs. Availability varies by browser and device.</p><button class="command-action" id="voiceListen">Start voice search</button><button class="command-action" id="voiceSpeak">Speak a test phrase</button><button class="command-action" id="voiceStop">Stop speech</button>');
+ }else if(commandPage==='AI Models'){
+  out='<div class="command-grid">'+card('ACTIVE AI ENGINE','<p><strong>Cloudflare Workers AI</strong></p><p class="command-muted">The connected backend currently runs Llama 3.3 70B. This is the only provider wired into this build.</p><button class="command-action" id="openAIFromModels">Open JARVIS AI</button>')+card('MODEL ROADMAP','<p class="command-muted">OpenAI, Gemini, Claude and Grok are listed as planned integrations. They require provider accounts, API credentials and backend routing; they are not active merely by selecting a name.</p>')+'</div>';
+ }else if(commandPage==='Settings'){
+  out='<div class="command-grid">'+card('SEARCH ENGINE','<select id="searchEngine"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select><button class="command-action" id="saveSearchEngine">Save search engine</button>')+card('BROWSER PREFERENCES','<button class="command-action" id="clearLocalHistory">Clear history</button><button class="command-action" id="clearTasks">Clear completed tasks</button><p class="command-muted">Bookmarks, tasks and notes are stored locally in this browser. Clearing website data may remove them.</p>')+card('AI CONNECTION','<p class="command-muted">Configure the secure Worker endpoint and private access key inside the AI panel. Do not share the key or place provider secrets in public source code.</p><button class="command-action" id="openAISettings">Open AI panel</button>')+card('INTEGRATION STATUS','<p class="command-muted">iPhone Action Button and Shortcuts need a separate iOS Shortcut. This web app cannot directly control other apps, read your screen, or install software.</p>')+'</div>';
+ }else if(commandPage==='Downloads'){
+  out=card('DOWNLOADS','<p class="command-muted">Downloads are handled by your browser. Open the browser downloads view to manage downloaded files.</p>');
+ }else{
+  out=card('COMMAND CENTRE','<p class="command-muted">Select a feature from the navigation rail.</p>');
+ }
+ root.innerHTML=out;
+ const add=$('#addTask');if(add)add.onclick=()=>{const v=$('#taskText').value.trim();if(!v)return;const a=store.get('tasks',[]);a.push({text:v,due:$('#taskDue').value.trim(),done:false});store.set('tasks',a);renderCommand()};
+ root.querySelectorAll('[data-taskdone]').forEach(el=>el.onchange=()=>{const a=store.get('tasks',[]);a[+el.dataset.taskdone].done=el.checked;store.set('tasks',a)});
+ root.querySelectorAll('[data-taskdel]').forEach(el=>el.onclick=()=>{const a=store.get('tasks',[]);a.splice(+el.dataset.taskdel,1);store.set('tasks',a);renderCommand()});
+ const sn=$('#saveNote');if(sn)sn.onclick=()=>{store.set('note',$('#noteText').value);toast('Note saved on this device.')};
+ root.querySelectorAll('[data-openmark]').forEach(el=>el.onclick=()=>{const x=store.get('bookmarks',[])[+el.dataset.openmark];hideCommand();openTab(x.url,x.name)});
+ root.querySelectorAll('[data-delmark]').forEach(el=>el.onclick=()=>{const a=store.get('bookmarks',[]);a.splice(+el.dataset.delmark,1);store.set('bookmarks',a);renderCommand()});
+ root.querySelectorAll('[data-openhist]').forEach(el=>el.onclick=()=>{hideCommand();navigate(el.dataset.openhist)});
+ const clear=$('#clearHistory');if(clear)clear.onclick=()=>{store.set('history',[]);renderCommand()};
+ const ce=$('#clearLocalHistory');if(ce)ce.onclick=()=>{store.set('history',[]);toast('History cleared.')};
+ const ct=$('#clearTasks');if(ct)ct.onclick=()=>{store.set('tasks',store.get('tasks',[]).filter(x=>!x.done));toast('Completed tasks cleared.')};
+ const oe=$('#openAIFromModels');if(oe)oe.onclick=()=>{hideCommand();openAI()};
+ const os=$('#openAISettings');if(os)os.onclick=()=>{hideCommand();openAI()};
+ const vs=$('#voiceSpeak');if(vs)vs.onclick=()=>{if(!('speechSynthesis'in window)){toast('Speech output unavailable.');return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('JARVIS voice systems are online.'))};
+ const vst=$('#voiceStop');if(vst)vst.onclick=()=>speechSynthesis?.cancel();
+ const vl=$('#voiceListen');if(vl)vl.onclick=()=>startVoiceSearch();
+ const ss=$('#saveSearchEngine');if(ss)ss.onclick=()=>{store.set('searchEngine',$('#searchEngine').value);toast('Search engine saved.')};
+ const se=$('#searchEngine');if(se)se.value=store.get('searchEngine','google');
+}
+function startVoiceSearch(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Voice recognition is not supported here.');return}const r=new R();r.lang='en-US';r.onresult=e=>{const q=e.results[0][0].transcript;hideCommand();navigate(q)};r.onerror=()=>toast('Voice input unavailable.');r.start()}
+function saveVisit(url,name){const a=store.get('history',[]);a.push({url,name,when:new Date().toLocaleString()});store.set('history',a.slice(-150))}
+const originalOpenTab=openTab;openTab=function(url,name){saveVisit(url,name);originalOpenTab(url,name)};
+const originalNavigate=navigate;navigate=function(q){q=(q||'').trim();if(!q)return;let target;if(q.startsWith('https://')||q.startsWith('http://'))target=q;else if(q.includes('.')&&!q.includes(' '))target='https://'+q;else{const engine=store.get('searchEngine','google');const base=engine==='bing'?'https://www.bing.com/search?q=':engine==='duck'?'https://duckduckgo.com/?q=':'https://www.google.com/search?q=';target=base+encodeURIComponent(q)}openTab(target,hostName(target))};
+const star=document.createElement('button');star.className='toolbtn';star.id='bookmarkCurrent';star.title='Bookmark current page';star.textContent='☆';$('#toolbar')?.appendChild(star);
+if(!$('#bookmarkCurrent')){$('#url').parentElement.insertAdjacentElement('afterend',star)}
+star.onclick=()=>{const t=tabs.find(x=>x.id===active);if(!t||!t.url){toast('Open a page first.');return}const a=store.get('bookmarks',[]);if(a.some(x=>x.url===t.url)){toast('Already bookmarked.');return}a.push({url:t.url,name:t.name});store.set('bookmarks',a);star.textContent='★';toast('Bookmark saved.')};
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.nav;if(n==='home'){hideCommand();selectTab('home')}else if(['Bookmarks','History','Downloads','Settings'].includes(n)){showCommand(n)}else if(n==='Tabs'){const p=$('.tabs-panel');p.style.display='block';toast('Your open tabs are shown on the right.')}}));
+const taskLink=document.createElement('button');taskLink.className='side-link';taskLink.dataset.command='Tasks';taskLink.innerHTML='<span class="ico">✓</span><span class="label">Tasks</span>';document.querySelector('.sidebar').appendChild(taskLink);
+const scheduleLink=document.createElement('button');scheduleLink.className='side-link';scheduleLink.dataset.command='Schedule';scheduleLink.innerHTML='<span class="ico">◷</span><span class="label">Schedule</span>';document.querySelector('.sidebar').appendChild(scheduleLink);
+const voiceLink=document.createElement('button');voiceLink.className='side-link';voiceLink.dataset.command='Voice';voiceLink.innerHTML='<span class="ico">◖</span><span class="label">Voice</span>';document.querySelector('.sidebar').appendChild(voiceLink);
+const modelsLink=document.createElement('button');modelsLink.className='side-link';modelsLink.dataset.command='AI Models';modelsLink.innerHTML='<span class="ico">◎</span><span class="label">AI Models</span>';document.querySelector('.sidebar').appendChild(modelsLink);
+document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>showCommand(b.dataset.command));
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#search').value.trim();if(q.toLowerCase().startsWith('ask jarvis ')){openAI();$('#aiInput').value=q.slice(11);return}navigate(q)});
 </script></body></html>
