@@ -4,7 +4,7 @@ const SYSTEM_PROMPT = "You are J.A.R.V.I.S., a precise, helpful AI assistant. Be
 const PROVIDERS = {
   cloudflare: { label: "Cloudflare Workers AI", model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast" },
   openai: { label: "OpenAI", model: "gpt-6.2-sol" },
-  gemini: { label: "Google Gemini", model: "gemini-2.5-flash" },
+  gemini: { label: "Google Gemini", model: "gemini-3.8-flash" },
   claude: { label: "Anthropic Claude", model: "claude-sonnet-4-5" },
   grok: { label: "xAI Grok", model: "grok-4-1-fast" }
 };
@@ -39,8 +39,8 @@ async function callGemini(env, messages) {
   const model = env.GEMINI_MODEL || PROVIDERS.gemini.model;
   const system = messages.find(m => m.role === "system")?.content || SYSTEM_PROMPT;
   const contents = messages.filter(m => m.role !== "system").map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
-  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY), {
-    method: "POST", headers: { "Content-Type": "application/json" },
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { maxOutputTokens: 1000 } })
   });
   const data = await res.json();
