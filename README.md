@@ -1,20 +1,28 @@
-# JARVIS AI backend
+# NOVA by Odd Co.
 
-The GitHub Pages website is static. AI runs in a separate Cloudflare Worker using the Workers AI binding.
+NOVA is an experimental, mobile-friendly browser workspace with an AI chat panel.
 
-## Deploy the AI
+## Website
 
-1. Have a parent/guardian help with the Cloudflare account and any billing settings.
-2. In Cloudflare, create a Worker named `jarvis-ai-api`.
-3. Deploy the code in `worker.js`.
-4. Add a Workers AI binding named `AI` in the Worker settings, or deploy using the included `wrangler.toml`.
-5. In Worker settings, add a secret named `JARVIS_ACCESS_KEY`. Use a unique random passphrase at least 20 characters long. Do not put this secret in GitHub.
-6. Deploy/redeploy the Worker.
-7. Test `https://YOUR-WORKER.workers.dev/health`.
-8. Open JARVIS, tap AI, enter the Worker URL and the same private access key, then Save.
+GitHub Pages: https://gogosqeeze515.github.io/Jarvis-Assistant/
 
-The model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Cloudflare lists it in its Workers AI model catalogue and documents the AI binding. Usage limits and possible charges depend on the Cloudflare account and current pricing. Check with a parent/guardian before enabling billing.
+## Current architecture
 
-## Current prototype limitations
+- `index.html`: browser-style interface and client-side features.
+- `manifest.webmanifest`: install metadata for supported browsers.
+- `nova-icon.svg`: NOVA app icon.
+- `sw.js`: caches the app shell for a basic offline launch; live websites and AI still require a connection.
+- `worker.js`: separate Cloudflare Worker API gateway for text chat.
+- `AI-SETUP.md`: backend deployment and secret configuration notes.
 
-This provides a real model-backed chat endpoint after deployment. It does not yet include user accounts, durable chat storage, per-user quotas, payments, or subscription entitlement enforcement. The access key is a basic single-owner gate, not production-grade user authentication. Do not share it.
+## Important limitations
+
+This is a web app, not a replacement for Safari's native browser engine. Some sites block iframe previews; use the page's **Open in browser** action for those sites. Browser capabilities such as speech recognition depend on the device and browser.
+
+AI provider routing is implemented in the Worker, but a provider is usable only after the Worker is deployed and its corresponding server-side credentials are configured. The website does not contain provider API keys.
+
+## iPhone installation
+
+Open the published website in Safari, tap **Share**, choose **Add to Home Screen**, review the name and choose **Add**. On supported iOS versions, enable **Open as Web App** if that option appears.
+
+A parent or guardian should manage any provider accounts, credentials, deployment permissions, and billing.
