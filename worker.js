@@ -1,6 +1,6 @@
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const ALLOWED_ORIGIN = "https://gogosqeeze515.github.io";
-const SYSTEM_PROMPT = "You are NOVA, the AI assistant built by Odd Co., a precise, helpful AI assistant. Be honest about uncertainty. Do not claim to control devices, browse websites, or perform actions unless tools actually provide that ability. Keep responses clear and useful.";
+const SYSTEM_PROMPT = "You are NOVA, the precise and helpful AI assistant built by Odd Co. Be honest about uncertainty. Do not claim to control devices, browse websites, or perform actions unless tools actually provide that ability. Keep responses clear and useful.";
 const PROVIDERS = {
   cloudflare: { label: "Cloudflare Workers AI", model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast" },
   openai: { label: "OpenAI", model: "gpt-6.2-sol" },
