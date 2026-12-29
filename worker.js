@@ -1,6 +1,6 @@
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const ALLOWED_ORIGIN = "https://gogosqeeze515.github.io";
-const SYSTEM_PROMPT = "You are J.A.R.V.I.S., a precise, helpful AI assistant. Be honest about uncertainty. Do not claim to control devices, browse websites, or perform actions unless tools actually provide that ability. Keep responses clear and useful.";
+const SYSTEM_PROMPT = "You are NOVA, the AI assistant built by Odd Co., a precise, helpful AI assistant. Be honest about uncertainty. Do not claim to control devices, browse websites, or perform actions unless tools actually provide that ability. Keep responses clear and useful.";
 const PROVIDERS = {
   cloudflare: { label: "Cloudflare Workers AI", model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast" },
   openai: { label: "OpenAI", model: "gpt-6.2-sol" },
@@ -87,7 +87,7 @@ export default {
     const url = new URL(request.url);
     if (origin && origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed." }, 403, headers);
     if (url.pathname === "/health" && request.method === "GET") {
-      return json({ ok: true, service: "JARVIS AI gateway", providers: Object.keys(PROVIDERS) }, 200, headers);
+      return json({ ok: true, service: "NOVA AI gateway", providers: Object.keys(PROVIDERS) }, 200, headers);
     }
     if (url.pathname === "/api/status" && request.method === "GET") {
       const configured = {
