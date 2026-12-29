@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020711"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>J.A.R.V.I.S. Browser</title>
+<meta name="theme-color" content="#020711">
+<meta name="description" content="NOVA by Odd Co. — an AI-powered browser workspace.">
+<meta name="application-name" content="NOVA">
+<meta name="apple-mobile-web-app-title" content="NOVA">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./nova-icon.svg">
+<link rel="apple-touch-icon" href="./nova-icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NOVA — by Odd Co.</title>
 <style>
 :root{--bg:#020811;--panel:#041321;--cyan:#00cfff;--cyan2:#008fbd;--line:#087da3;--white:#e7f6ff;--muted:#9bb8ca;--glow:0 0 9px #00cfff66,0 0 24px #00aaff25}
 *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}body{min-height:100dvh;overflow-x:hidden}button,input{font:inherit}button{color:inherit;cursor:pointer}
@@ -30,7 +36,7 @@ button{background:transparent;border:0}
 .ai-modal{position:fixed;z-index:40;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px}.ai-modal.open{display:flex}.ai-window{width:min(760px,100%);height:min(82dvh,760px);display:flex;flex-direction:column;border:1px solid var(--cyan);border-radius:18px;background:linear-gradient(160deg,#061b2b,#020811 65%);box-shadow:0 0 24px #00cfff44,0 0 70px #007bff22;overflow:hidden}.ai-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #087da3}.ai-head strong{color:var(--cyan);letter-spacing:.14em}.ai-head button{font-size:24px;color:var(--cyan)}.ai-settings{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #087da355}.ai-settings input{flex:1;min-width:0;background:#020b14;border:1px solid #07516f;border-radius:8px;padding:9px;color:white;font-size:12px}.ai-settings button,.ai-send{border:1px solid var(--cyan);border-radius:8px;padding:8px 12px;color:var(--cyan)}.ai-messages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px}.ai-msg{max-width:88%;padding:11px 13px;border:1px solid #07516f;border-radius:12px;background:#031522;color:#e6f5ff;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.ai-msg.user{align-self:flex-end;border-color:#0789b0;background:#06304a}.ai-msg.assistant{align-self:flex-start}.ai-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #087da3}.ai-compose textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:110px;background:#020b14;border:1px solid #07516f;border-radius:9px;padding:12px;color:white;outline:none}.ai-send:disabled{opacity:.45}.ai-note{padding:0 14px 9px;color:#8faebf;font-size:11px}.ai-status{font-size:12px;color:#a9c4d5;padding:5px 14px}
 @media(max-width:600px){.ai-modal{padding:6px}.ai-window{height:94dvh;border-radius:13px}.ai-msg{max-width:95%}.ai-settings{flex-wrap:wrap}.ai-settings input{flex-basis:100%}}
 
-/* JARVIS command centre */
+/* NOVA command centre */
 .command-modal{position:fixed;z-index:35;inset:0;display:none;align-items:center;justify-content:center;padding:14px;background:#000b}
 .command-modal.open{display:flex}.command-window{width:min(900px,100%);max-height:88dvh;overflow:auto;border:1px solid var(--cyan);border-radius:18px;background:linear-gradient(155deg,#082238,#020811 70%);box-shadow:0 0 30px #00cfff35;padding:18px}
 .command-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #087da3;padding-bottom:12px;margin-bottom:15px}
@@ -45,17 +51,17 @@ button{background:transparent;border:0}
 <header class="top">
 <div class="tabrow"><div class="brand"><span class="brand-mark"></span><span>J.A.R.V.I.S.</span></div><div class="tabs" id="tabs"></div><button class="newtab" id="newTab" aria-label="New tab">+</button>
 <div class="status-top"><div class="weather"><span class="rain">☂</span><div><strong>Weather</strong><small>Not connected</small></div></div><div class="clock"><strong id="clock">--:--</strong><small id="date">--</small></div></div></div>
-<div class="toolbar"><button class="toolbtn" id="back" aria-label="Back">←</button><button class="toolbtn" id="forward" aria-label="Forward">→</button><button class="toolbtn" id="reload" aria-label="Reload">⟳</button><div class="address"><span class="lock">▣</span><input id="url" placeholder="Search or enter address..." aria-label="Address or search"></div><button class="toolbtn" id="mic" aria-label="Voice search">♩</button><button class="userbtn" id="homeButton">JA</button><button class="toolbtn" id="menu">☰</button></div>
+<div class="toolbar"><button class="toolbtn" id="back" aria-label="Back">←</button><button class="toolbtn" id="forward" aria-label="Forward">→</button><button class="toolbtn" id="reload" aria-label="Reload">⟳</button><div class="address"><span class="lock">▣</span><input id="url" placeholder="Search or enter address..." aria-label="Address or search"></div><button class="toolbtn" id="mic" aria-label="Voice search">♩</button><button class="userbtn" id="homeButton" aria-label="NOVA home">N</button><button class="toolbtn" id="menu">☰</button></div>
 </header>
 <div class="layout">
-<aside class="sidebar"><div class="side-logo"><div class="orb">JA</div></div>
+<aside class="sidebar"><div class="side-logo"><div class="orb">N</div></div>
 <button class="side-link active" data-nav="home"><span class="ico">◆</span><span class="label">Home</span></button>
 <button class="side-link" data-nav="Bookmarks"><span class="ico">★</span><span class="label">Bookmarks</span></button>
 <button class="side-link" data-nav="History"><span class="ico">◷</span><span class="label">History</span></button>
 <button class="side-link" data-nav="Downloads"><span class="ico">⇩</span><span class="label">Downloads</span></button>
 <button class="side-link" data-nav="Tabs"><span class="ico">▣</span><span class="label" id="tabCount">Tabs (1)</span></button>
 <button class="side-link" data-nav="Settings"><span class="ico">⚙</span><span class="label">Settings</span></button></aside>
-<main class="home" id="homePage"><h1 class="hero">J.A.R.V.I.S.</h1><form class="searchbox" id="searchForm"><span class="mag">⌕</span><input id="search" placeholder="Search Jarvis..." autocomplete="off"><span class="cursor"></span></form><div class="tiles">
+<main class="home" id="homePage"><h1 class="hero">NOVA</h1><form class="searchbox" id="searchForm"><span class="mag">⌕</span><input id="search" placeholder="Search NOVA..." autocomplete="off"><span class="cursor"></span></form><div class="tiles">
 <button class="tile" id="aiButton"><span class="tileicon">▦</span><span><strong>AI</strong><small>Chat · Research · More</small></span></button>
 <button class="tile" data-site="https://www.google.com" data-name="Google"><img src="https://www.google.com/s2/favicons?domain=google.com&sz=128" alt="Google logo"><span><strong>Google</strong><small>Search the Web</small></span></button>
 </div></main>
@@ -64,16 +70,16 @@ button{background:transparent;border:0}
 </div>
 <footer class="bottom"><span>Tab View:</span><button class="mode active">Floating</button><button class="mode">Workspace</button><span class="divider"></span><span>Zoom:</span><button class="mode" id="zoomOut">−</button><span id="zoomValue">100%</span><button class="mode" id="zoomIn">＋</button><div class="ready"><span class="dot"></span><span class="ready-text">Jarvis Browser • Ready</span></div></footer>
 </div>
-<div class="command-modal" id="commandModal" aria-hidden="true"><section class="command-window" role="dialog" aria-modal="true" aria-label="JARVIS command centre">
+<div class="command-modal" id="commandModal" aria-hidden="true"><section class="command-window" role="dialog" aria-modal="true" aria-label="NOVA command centre">
 <div class="command-head"><h2 id="commandTitle">J.A.R.V.I.S. // COMMAND CENTRE</h2><button id="commandClose" aria-label="Close">×</button></div>
 <div id="commandContent"></div></section></div>
 <div class="toast" id="toast" role="status"></div>
-<div class="ai-modal" id="aiModal" aria-hidden="true"><section class="ai-window" role="dialog" aria-modal="true" aria-label="JARVIS AI chat">
-<div class="ai-head"><strong>J.A.R.V.I.S. // INTELLIGENCE</strong><button id="aiClose" aria-label="Close AI">×</button></div>
-<div class="ai-settings"><select id="aiProvider" aria-label="AI provider"><option value="cloudflare">Cloudflare AI · Default</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option><option value="grok">xAI Grok</option></select><input id="aiEndpoint" type="url" placeholder="Worker URL (https://...workers.dev)"><input id="aiKey" type="password" placeholder="Private JARVIS access key"><button id="saveEndpoint">Save</button></div>
+<div class="ai-modal" id="aiModal" aria-hidden="true"><section class="ai-window" role="dialog" aria-modal="true" aria-label="NOVA AI chat">
+<div class="ai-head"><strong>NOVA // INTELLIGENCE</strong><button id="aiClose" aria-label="Close AI">×</button></div>
+<div class="ai-settings"><select id="aiProvider" aria-label="AI provider"><option value="cloudflare">Cloudflare AI · Default</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option><option value="grok">xAI Grok</option></select><input id="aiEndpoint" type="url" placeholder="Worker URL (https://...workers.dev)"><input id="aiKey" type="password" placeholder="Private NOVA access key"><button id="saveEndpoint">Save</button></div>
 <div class="ai-status" id="aiStatus">AI service not connected. Deploy the included Worker and enter its URL above.</div>
-<div class="ai-messages" id="aiMessages"><div class="ai-msg assistant">JARVIS AI interface ready. Connect the backend endpoint to begin.</div></div>
-<form class="ai-compose" id="aiForm"><textarea id="aiInput" rows="1" placeholder="Ask JARVIS anything..." required></textarea><button class="ai-send" id="aiSend" type="submit">Send</button></form>
+<div class="ai-messages" id="aiMessages"><div class="ai-msg assistant">NOVA AI interface ready. Connect the backend endpoint to begin.</div></div>
+<form class="ai-compose" id="aiForm"><textarea id="aiInput" rows="1" placeholder="Ask NOVA anything..." required></textarea><button class="ai-send" id="aiSend" type="submit">Send</button></form>
 <div class="ai-note">Responses are generated by the connected model. Do not enter passwords or private information.</div>
 </section></div>
 <script>
@@ -95,11 +101,11 @@ $('#menu').onclick=()=>toast('Use the tabs panel to switch or close pages.');$('
 function openAI(){$('#aiModal').classList.add('open');$('#aiModal').setAttribute('aria-hidden','false');$('#aiEndpoint').value=localStorage.getItem('jarvis-ai-endpoint')||'';$('#aiKey').value=sessionStorage.getItem('jarvis-ai-key')||'';$('#aiProvider').value=localStorage.getItem('jarvis-ai-provider')||'cloudflare';refreshAIStatus();$('#aiInput').focus()}
 $('#aiClose').onclick=()=>{$('#aiModal').classList.remove('open');$('#aiModal').setAttribute('aria-hidden','true')};
 $('#aiModal').addEventListener('click',e=>{if(e.target.id==='aiModal')$('#aiClose').click()});
-$('#saveEndpoint').onclick=()=>{const v=$('#aiEndpoint').value.trim().replace(/\/$/,'');if(!/^https:\/\//i.test(v)){toast('Enter a valid HTTPS Worker URL.');return}const key=$('#aiKey').value.trim();if(key.length<20){toast('Enter the private access key configured on your Worker (at least 20 characters).');return}localStorage.setItem('jarvis-ai-endpoint',v);sessionStorage.setItem('jarvis-ai-key',key);localStorage.setItem('jarvis-ai-provider',$('#aiProvider').value);refreshAIStatus();toast('JARVIS connection settings saved on this device.')};
-async function refreshAIStatus(){const base=localStorage.getItem('jarvis-ai-endpoint');const key=sessionStorage.getItem('jarvis-ai-key')||'';if(!base){$('#aiStatus').textContent='Enter your Worker URL and private JARVIS key. Provider API keys are configured privately on the Worker.';return}try{const r=await fetch(base+'/api/status');const d=await r.json();if(!r.ok)throw new Error(d.error||'Status unavailable');const names={cloudflare:'Cloudflare AI',openai:'OpenAI',gemini:'Gemini',claude:'Claude',grok:'Grok'};const ready=d.providers.filter(p=>p.configured).map(p=>names[p.id]);$('#aiStatus').textContent='Configured providers: '+(ready.join(', ')||'none yet')+'. Select a provider above.'}catch(e){$('#aiStatus').textContent='Worker status unavailable. Check the URL and deployment.'}}
+$('#saveEndpoint').onclick=()=>{const v=$('#aiEndpoint').value.trim().replace(/\/$/,'');if(!/^https:\/\//i.test(v)){toast('Enter a valid HTTPS Worker URL.');return}const key=$('#aiKey').value.trim();if(key.length<20){toast('Enter the private access key configured on your Worker (at least 20 characters).');return}localStorage.setItem('jarvis-ai-endpoint',v);sessionStorage.setItem('jarvis-ai-key',key);localStorage.setItem('jarvis-ai-provider',$('#aiProvider').value);refreshAIStatus();toast('NOVA connection settings saved on this device.')};
+async function refreshAIStatus(){const base=localStorage.getItem('jarvis-ai-endpoint');const key=sessionStorage.getItem('jarvis-ai-key')||'';if(!base){$('#aiStatus').textContent='Enter your Worker URL and private NOVA key. Provider API keys are configured privately on the Worker.';return}try{const r=await fetch(base+'/api/status');const d=await r.json();if(!r.ok)throw new Error(d.error||'Status unavailable');const names={cloudflare:'Cloudflare AI',openai:'OpenAI',gemini:'Gemini',claude:'Claude',grok:'Grok'};const ready=d.providers.filter(p=>p.configured).map(p=>names[p.id]);$('#aiStatus').textContent='Configured providers: '+(ready.join(', ')||'none yet')+'. Select a provider above.'}catch(e){$('#aiStatus').textContent='Worker status unavailable. Check the URL and deployment.'}}
 $('#aiProvider').addEventListener('change',()=>localStorage.setItem('jarvis-ai-provider',$('#aiProvider').value));
 function addAIMessage(role,text){const el=document.createElement('div');el.className='ai-msg '+role;el.textContent=text;$('#aiMessages').appendChild(el);$('#aiMessages').scrollTop=$('#aiMessages').scrollHeight}
-$('#aiForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('#aiInput');const prompt=input.value.trim();if(!prompt)return;const base=localStorage.getItem('jarvis-ai-endpoint');if(!base){$('#aiStatus').textContent='Connect the Worker URL above first.';return}addAIMessage('user',prompt);input.value='';$('#aiSend').disabled=true;$('#aiStatus').textContent='JARVIS is thinking…';const history=[...$('#aiMessages').querySelectorAll('.ai-msg')].slice(-13).map(el=>({role:el.classList.contains('user')?'user':'assistant',content:el.textContent}));try{const res=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(sessionStorage.getItem('jarvis-ai-key')||'')},body:JSON.stringify({messages:history,provider:$('#aiProvider').value})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed ('+res.status+')');addAIMessage('assistant',data.reply||'No response returned.');$('#aiStatus').textContent='Connected · '+(data.provider||'AI')+' · '+(data.model||'model')}catch(err){addAIMessage('assistant','Connection error: '+err.message);$('#aiStatus').textContent='Could not reach the AI service.'}finally{$('#aiSend').disabled=false;input.focus()}});
+$('#aiForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('#aiInput');const prompt=input.value.trim();if(!prompt)return;const base=localStorage.getItem('jarvis-ai-endpoint');if(!base){$('#aiStatus').textContent='Connect the Worker URL above first.';return}addAIMessage('user',prompt);input.value='';$('#aiSend').disabled=true;$('#aiStatus').textContent='NOVA is thinking…';const history=[...$('#aiMessages').querySelectorAll('.ai-msg')].slice(-13).map(el=>({role:el.classList.contains('user')?'user':'assistant',content:el.textContent}));try{const res=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(sessionStorage.getItem('jarvis-ai-key')||'')},body:JSON.stringify({messages:history,provider:$('#aiProvider').value})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed ('+res.status+')');addAIMessage('assistant',data.reply||'No response returned.');$('#aiStatus').textContent='Connected · '+(data.provider||'AI')+' · '+(data.model||'model')}catch(err){addAIMessage('assistant','Connection error: '+err.message);$('#aiStatus').textContent='Could not reach the AI service.'}finally{$('#aiSend').disabled=false;input.focus()}});
 
 $('#closePanel').onclick=()=>{$('.tabs-panel').style.display='none';toast('Tabs panel hidden.')};$('#collapseTabs').onclick=()=>{$('#tabList').hidden=!$('#tabList').hidden;$('#panelNew').hidden=!$('#panelNew').hidden};
 $('#openExternal').addEventListener('click',()=>toast('Opening in your browser.'));
@@ -136,7 +142,7 @@ function renderCommand(){
  }else if(commandPage==='Voice'){
   out=card('VOICE INTERFACE','<p class="command-muted">Speech recognition and spoken replies use browser-supported Web Speech APIs. Availability varies by browser and device.</p><button class="command-action" id="voiceListen">Start voice search</button><button class="command-action" id="voiceSpeak">Speak a test phrase</button><button class="command-action" id="voiceStop">Stop speech</button>');
  }else if(commandPage==='AI Models'){
-  out='<div class="command-grid">'+card('ACTIVE AI ENGINE','<p><strong>Cloudflare Workers AI</strong></p><p class="command-muted">The connected backend currently runs Llama 3.3 70B. This is the only provider wired into this build.</p><button class="command-action" id="openAIFromModels">Open JARVIS AI</button>')+card('MODEL ROADMAP','<p class="command-muted">OpenAI, Gemini, Claude and Grok are listed as planned integrations. They require provider accounts, API credentials and backend routing; they are not active merely by selecting a name.</p>')+'</div>';
+  out='<div class="command-grid">'+card('ACTIVE AI ENGINE','<p><strong>Cloudflare Workers AI</strong></p><p class="command-muted">The connected backend currently runs Llama 3.3 70B. This is the only provider wired into this build.</p><button class="command-action" id="openAIFromModels">Open NOVA AI</button>')+card('MODEL ROADMAP','<p class="command-muted">OpenAI, Gemini, Claude and Grok are listed as planned integrations. They require provider accounts, API credentials and backend routing; they are not active merely by selecting a name.</p>')+'</div>';
  }else if(commandPage==='Settings'){
   out='<div class="command-grid">'+card('SEARCH ENGINE','<select id="searchEngine"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select><button class="command-action" id="saveSearchEngine">Save search engine</button>')+card('BROWSER PREFERENCES','<button class="command-action" id="clearLocalHistory">Clear history</button><button class="command-action" id="clearTasks">Clear completed tasks</button><p class="command-muted">Bookmarks, tasks and notes are stored locally in this browser. Clearing website data may remove them.</p>')+card('AI CONNECTION','<p class="command-muted">Configure the secure Worker endpoint and private access key inside the AI panel. Do not share the key or place provider secrets in public source code.</p><button class="command-action" id="openAISettings">Open AI panel</button>')+card('INTEGRATION STATUS','<p class="command-muted">iPhone Action Button and Shortcuts need a separate iOS Shortcut. This web app cannot directly control other apps, read your screen, or install software.</p>')+'</div>';
  }else if(commandPage==='Downloads'){
@@ -157,7 +163,7 @@ function renderCommand(){
  const ct=$('#clearTasks');if(ct)ct.onclick=()=>{store.set('tasks',store.get('tasks',[]).filter(x=>!x.done));toast('Completed tasks cleared.')};
  const oe=$('#openAIFromModels');if(oe)oe.onclick=()=>{hideCommand();openAI()};
  const os=$('#openAISettings');if(os)os.onclick=()=>{hideCommand();openAI()};
- const vs=$('#voiceSpeak');if(vs)vs.onclick=()=>{if(!('speechSynthesis'in window)){toast('Speech output unavailable.');return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('JARVIS voice systems are online.'))};
+ const vs=$('#voiceSpeak');if(vs)vs.onclick=()=>{if(!('speechSynthesis'in window)){toast('Speech output unavailable.');return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('NOVA voice systems are online.'))};
  const vst=$('#voiceStop');if(vst)vst.onclick=()=>speechSynthesis?.cancel();
  const vl=$('#voiceListen');if(vl)vl.onclick=()=>startVoiceSearch();
  const ss=$('#saveSearchEngine');if(ss)ss.onclick=()=>{store.set('searchEngine',$('#searchEngine').value);toast('Search engine saved.')};
@@ -176,5 +182,12 @@ const scheduleLink=document.createElement('button');scheduleLink.className='side
 const voiceLink=document.createElement('button');voiceLink.className='side-link';voiceLink.dataset.command='Voice';voiceLink.innerHTML='<span class="ico">◖</span><span class="label">Voice</span>';document.querySelector('.sidebar').appendChild(voiceLink);
 const modelsLink=document.createElement('button');modelsLink.className='side-link';modelsLink.dataset.command='AI Models';modelsLink.innerHTML='<span class="ico">◎</span><span class="label">AI Models</span>';document.querySelector('.sidebar').appendChild(modelsLink);
 document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>showCommand(b.dataset.command));
-$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#search').value.trim();if(q.toLowerCase().startsWith('ask jarvis ')){openAI();$('#aiInput').value=q.slice(11);return}navigate(q)});
-</script></body></html>
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#search').value.trim();if(q.toLowerCase().startsWith('ask nova ')){openAI();$('#aiInput').value=q.slice(9);return}navigate(q)});
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(() => console.info('NOVA offline support could not be enabled in this browser.'));
+  });
+}
+\n</script></body></html>
